@@ -39,6 +39,9 @@ nav .in{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar
 nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;color:var(--mute);transition:background .3s,color .3s}
 nav a.on{background:var(--ink);color:#fff}
 nav a.brand{color:var(--red);font-weight:900}
+#snd{flex:none;margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:50%;width:40px;height:40px;padding:0;display:grid;place-items:center;color:var(--mute)}
+#snd svg{width:20px;height:20px}
+#snd[aria-pressed=true]{border-color:var(--red);color:var(--red)}
 #bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--red);width:0}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -129,14 +132,19 @@ nav a.brand{color:var(--red);font-weight:900}
 .paper::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(208,31,42,.18);transform:rotate(-3deg)}
 .paper h3{font-family:"LXGW WenKai TC",cursive;font-weight:700;font-size:24px;line-height:36px;margin:0 0 0}
 .paper .date{font-size:15px;line-height:36px;color:#6b665c}
-.paper ol{margin:0;padding:0;list-style:none;counter-reset:q}
-.paper li{counter-increment:q;font-size:18px;line-height:36px;position:relative;display:flex;gap:6px;align-items:flex-start;animation:write .5s both}
-.paper li::before{content:counter(q)".";position:absolute;left:-30px;color:var(--red);font-weight:700}
+.paper h4{font-family:"LXGW WenKai TC",cursive;font-weight:700;font-size:21px;line-height:36px;margin:0;color:var(--red)}
+.paper ul{margin:0;padding:0;list-style:none}
+.paper li{font-size:18px;line-height:36px;display:flex;gap:10px;align-items:flex-start}
+.paper li.new{animation:write .6s both}
 .paper li span{flex:1}
-.paper li.done span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#8a857a}
-.paper li button{flex:none;border:0;background:none;font-size:15px;line-height:36px;padding:0 4px;color:#8a857a;font-family:"Noto Sans TC",sans-serif}
-.paper li button.ck{color:var(--red)}
-.paper .tag{font-size:13px;color:var(--red);margin-right:4px}
+.paper .cb{flex:none;width:36px;height:36px;margin-left:-6px;border:0;background:none;padding:6px;display:grid;place-items:center}
+.paper .cb svg{width:24px;height:24px;overflow:visible}
+.paper .bx{fill:none;stroke:#26231f;stroke-width:1.6;stroke-linejoin:round}
+.paper .ck{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s ease-out}
+.paper li.done .ck{stroke-dashoffset:0}
+.paper li.done span{color:#9b968c;text-decoration:line-through;text-decoration-color:#9b968c;text-decoration-thickness:1.5px}
+.paper .rm{flex:none;border:0;background:none;width:36px;height:36px;color:#9b968c;font-size:18px;opacity:.55;font-family:"Noto Sans TC",sans-serif}
+.paper .rm:hover{opacity:1;color:var(--red)}
 .paper .empty{font-size:18px;line-height:36px;color:#9b968c}
 @keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 .ptools{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
@@ -144,10 +152,10 @@ nav a.brand{color:var(--red);font-weight:900}
 /* ch5 day */
 .dayg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start}
 .stage{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.stage svg{display:block;width:100%;height:auto;background:linear-gradient(#fdf1ec,#fff 70%)}
+.stage svg{display:block;width:100%;height:auto;max-height:max(220px,calc(100svh - 470px));background:linear-gradient(#fdf1ec,#fff 70%)}
 .sc{opacity:0;transition:opacity .45s;pointer-events:none}
 .sc.on{opacity:1;pointer-events:auto}
-.cap{padding:16px 20px 20px;border-top:1px solid var(--line)}
+.cap{padding:12px 20px 16px;border-top:1px solid var(--line)}
 .cap .tm{color:var(--red);font-weight:700;font-size:15px}
 .cap h3{margin:2px 0 6px}
 .cap p{margin:0 0 12px;font-size:15px}
@@ -158,16 +166,15 @@ nav a.brand{color:var(--red);font-weight:900}
 .dots5{display:flex;gap:5px;margin-left:auto}
 .dots5 i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .dots5 i.on{background:var(--red)}
-.tl h4{font-size:14px;color:var(--mute);margin:18px 0 6px;font-weight:700}
-.tl h4:first-child{margin-top:0}
-.tl button{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:6px;min-height:52px;align-items:center;transition:all .25s}
-.tl button b{font-family:"Noto Serif TC",serif;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tl button.sub{grid-template-columns:2em minmax(0,1fr);margin-left:2.2em;width:calc(100% - 2.2em)}
-.tl button.sub b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;font-family:"Noto Sans TC",sans-serif;font-size:14px}
+.tl{display:grid;gap:5px}
+.tl .th,.tl button{display:grid;grid-template-columns:7.4em 6.6em minmax(0,1fr);gap:12px;align-items:center}
+.tl .th{font-size:13px;color:var(--mute);font-weight:700;padding:0 14px 4px;border-bottom:2px solid var(--ink)}
+.tl button{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:46px;transition:all .25s;font-size:15px}
+.tl button b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl button i{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
 .tl button:hover{border-color:var(--ink)}
 .tl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tl button.on b{color:#fff}
-.tl .grp{font-size:13px;color:var(--mute);margin:4px 0 6px 2.2em}
+.tl button.on i{color:#fff}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:28px}
 .rule{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
 .rule svg{flex:none;width:40px;height:40px}
@@ -239,7 +246,7 @@ footer p{color:#fff}
 .facts a{color:#fff}
 .fine{font-size:13px;opacity:.85;margin-top:22px;border-top:1px solid rgba(255,255,255,.35);padding-top:14px}
 @media(max-width:900px){.hero,.split,.game,.decl,.notes,.dayg,.tgrid,.scrolly{grid-template-columns:minmax(0,1fr)}.sticky{top:58px;height:44vh;z-index:2;padding:14px 16px}.sticky .n{font-size:38px}#viz{margin:8px 0}.step{min-height:70vh}.stage{position:relative;top:0}.paper{transform:none}}
-@media(max-width:600px){.bar{grid-template-columns:6.4em minmax(0,1fr) 3.4em;font-size:13px}.ftable{font-size:12.5px}.ftable .nt{display:none}.pile{height:285px}.slip{height:128px}.tally .n{font-size:44px}.paper{padding-left:56px;background-image:linear-gradient(90deg,transparent 40px,#f2a7a7 40px,#f2a7a7 42px,transparent 42px),repeating-linear-gradient(#fffdf6 0 35px,#cfdcef 35px 36px)}.paper li{font-size:16px}.tl button{grid-template-columns:5em minmax(0,1fr)}}
+@media(max-width:600px){.bar{grid-template-columns:6.4em minmax(0,1fr) 3.4em;font-size:13px}.ftable{font-size:12.5px}.ftable .nt{display:none}.pile{height:285px}.slip{height:128px}.tally .n{font-size:44px}.paper{padding-left:56px;background-image:linear-gradient(90deg,transparent 40px,#f2a7a7 40px,#f2a7a7 42px,transparent 42px),repeating-linear-gradient(#fffdf6 0 35px,#cfdcef 35px 36px)}.paper li{font-size:16px}.tl .th,.tl button{grid-template-columns:6.8em 5.7em minmax(0,1fr);gap:8px;font-size:14px;padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -255,6 +262,7 @@ footer p{color:#fff}
 <a href="#turnout">誰沒來投</a>
 <a href="#count">這票算不算</a>
 <a href="#ai">AI 聲明</a>
+<button type="button" id="snd" aria-pressed="true" aria-label="關閉音效" title="音效"></button>
 </div><div id="bar"></div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
@@ -355,29 +363,26 @@ footer p{color:#fff}
 <div class="bridge"><a href="#day">第五章：帶著筆記，11 月 28 日出門 <span>↓</span></a></div>
 </div></section>
 
-<section class="band" id="day"><div class="wrap">
+<section class="band" id="day" style="padding-top:clamp(36px,4vw,56px)"><div class="wrap">
 <span class="kick">第五章 · 投票日</span>
 <h2 style="margin-bottom:12px">11 月 28 日，跟著你的票走一遍</h2>
-<p class="lede" style="margin-bottom:28px">從收到通知單到公告當選，一共八個步驟。按「下一步」或點右邊的時間表。</p>
+<p class="lede" style="margin-bottom:18px">從收到通知單到公告當選，一共八個步驟。按「下一步」或點右邊的時間表。</p>
 <div class="dayg">
 <div class="stage">
-<svg id="stage" viewBox="0 0 520 330" role="img" aria-label="投票日流程插畫"></svg>
+<svg id="stage" viewBox="0 0 520 300" role="img" aria-label="投票日流程插畫"></svg>
 <div class="cap" aria-live="polite"><div class="tm" id="cTm"></div><h3 id="cH"></h3><p id="cP"></p>
 <div class="ctl"><button type="button" id="prev">上一步</button><button type="button" class="go" id="next">下一步</button><button type="button" id="act" hidden></button><div class="dots5" id="sdots"></div></div></div>
 </div>
 <div class="tl" id="tl">
-<h4>投票前</h4>
-<button type="button" data-s="0"><b>11/25 前</b><span>公報與通知單送到家</span></button>
-<h4>投票日 · 11 月 28 日（六）</h4>
-<button type="button" data-s="1"><b>08:00</b><span>投票所開門</span></button>
-<div class="grp">08:00 至 16:00 之間，你會經過四個步驟</div>
-<button type="button" class="sub" data-s="2"><b>1</b><span>核對身分</span></button>
-<button type="button" class="sub" data-s="3"><b>2</b><span>領取選票</span></button>
-<button type="button" class="sub" data-s="4"><b>3</b><span>在圈票處圈選</span></button>
-<button type="button" class="sub" data-s="5"><b>4</b><span>投入票匭</span></button>
-<button type="button" data-s="6"><b>16:00</b><span>投票截止，原地開票</span></button>
-<h4>投票後</h4>
-<button type="button" data-s="7"><b>12/4</b><span>公告當選人名單</span></button>
+<div class="th"><span>日期</span><span>時間</span><span>事項</span></div>
+<button type="button" data-s="0"><b>11/25（三）前</b><i>—</i><span>公報與通知單送到家</span></button>
+<button type="button" data-s="1"><b>11/28（六）</b><i>08:00</i><span>投票所開門</span></button>
+<button type="button" data-s="2"><b>11/28（六）</b><i>08:00–16:00</i><span>步驟 1：核對身分</span></button>
+<button type="button" data-s="3"><b>11/28（六）</b><i>08:00–16:00</i><span>步驟 2：領取選票</span></button>
+<button type="button" data-s="4"><b>11/28（六）</b><i>08:00–16:00</i><span>步驟 3：在圈票處圈選</span></button>
+<button type="button" data-s="5"><b>11/28（六）</b><i>08:00–16:00</i><span>步驟 4：投入票匭</span></button>
+<button type="button" data-s="6"><b>11/28（六）</b><i>16:00</i><span>投票截止，原地開票</span></button>
+<button type="button" data-s="7"><b>12/4（五）</b><i>—</i><span>公告當選人名單</span></button>
 </div>
 </div>
 <div class="rules">
@@ -493,11 +498,28 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 const RED='#d01f2a';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- sound ---------- */
-let ac=null;
-const actx=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-function thunk(){try{actx();const t=ac.currentTime;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18);const b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g2=ac.createGain();f.type='lowpass';f.frequency.value=1800;g2.gain.value=.5;s.buffer=b;s.connect(f).connect(g2).connect(ac.destination);s.start(t)}catch(e){}}
-function chime(ok){try{actx();const t=ac.currentTime;(ok?[660,880]:[330,247]).forEach((fq,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=fq;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.18,t+i*.09+.01);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.25);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
-function swish(){try{actx();const t=ac.currentTime;const b=ac.createBuffer(1,ac.sampleRate*.18,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*.5;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.setValueAtTime(800,t);f.frequency.linearRampToValueAtTime(2600,t+.18);g.gain.value=.35;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
+let ac=null,muted=false;
+let OUT=null;
+const actx=()=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;const g=ac.createGain();g.gain.value=.8;lp.connect(g).connect(OUT);OUT=lp}if(ac.state==='suspended')ac.resume();return ac};
+let NB=null;const noise=()=>{if(!NB){NB=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB};
+function nz(t,dur,type,f0,f1,vol,q=1){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.01,dur/4));g.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f).connect(g).connect(OUT);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+function tone(t,fq,dur,type,vol,f1){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(fq,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g).connect(OUT);o.start(t);o.stop(t+dur+.02)}
+const SFX={
+ thunk:(d=0)=>{const t=ac.currentTime+d;tone(t,150,.16,'sine',.7,48);nz(t,.05,'lowpass',1800,0,.4)},
+ chime:ok=>{const t=ac.currentTime;(ok?[660,880]:[330,247]).forEach((f,i)=>tone(t+i*.09,f,.28,'triangle',.16))},
+ swish:(d=0)=>nz(ac.currentTime+d,.18,'bandpass',700,2600,.3,.8),
+ page:(d=0)=>{const t=ac.currentTime+d;nz(t,.32,'bandpass',500,1700,.22,.7);nz(t+.2,.06,'lowpass',900,0,.12)},
+ blip:(i=0,d=0)=>{const P=[523,587,659,784,880,1047,1175,1319];const f=P[i%8],t=ac.currentTime+d;tone(t,f,.4,'sine',.2);tone(t,f*4,.08,'sine',.03)},
+ tick:(f=1800,d=0)=>tone(ac.currentTime+d,f,.035,'square',.03),
+ knock:(d=0,f=110)=>{const t=ac.currentTime+d;tone(t,f,.14,'sine',.45,f*.6);nz(t,.04,'lowpass',600,0,.18)},
+ write:(dur=.5,d=0)=>{const t=ac.currentTime+d;const n=Math.max(1,Math.round(dur/.11));for(let k=0;k<n;k++)nz(t+k*.11+Math.random()*.02,.09,'bandpass',1100+Math.random()*400,0,.05+Math.random()*.03,1.2)}
+};
+function play(name,...a){try{if(muted)return;actx();SFX[name](...a)}catch(e){}}
+function sfx(name,...a){try{if(muted||!ac||ac.state!=='running')return;SFX[name](...a)}catch(e){}}
+const thunk=()=>play('thunk'),chime=ok=>play('chime',ok),swish=()=>play('swish');
+const SPK='<path d="M3 8h3l5-4v12l-5-4H3z" fill="currentColor"/>';
+function sndIcon(){const b=$('#snd');b.innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true">${SPK}${muted?'<path d="M13.5 7.5l5 5M18.5 7.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>':'<path d="M13.5 7a4.2 4.2 0 0 1 0 6M15.8 4.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>'}</svg>`;b.setAttribute('aria-pressed',!muted);b.setAttribute('aria-label',muted?'開啟音效':'關閉音效')}
+sndIcon();$('#snd').addEventListener('click',()=>{muted=!muted;sndIcon();if(!muted)play('blip',4)});
 /* ---------- shared drawing ---------- */
 const stamp=(x,y,r=17,cls='')=>`<g class="${cls}" style="transform-box:fill-box;transform-origin:center" opacity=".92"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="${r*.2}"/><path d="M${x} ${y-r*.62}v${r*1.24}M${x} ${y-r*.05}l${r*.42} ${r*.25}" stroke="${RED}" stroke-width="${r*.2}" fill="none" stroke-linecap="round"/></g>`;
 const person=(cx,cy,s)=>`<circle cx="${cx}" cy="${cy-s*.28}" r="${s*.2}" fill="#c9c5bc"/><path d="M${cx-s*.36} ${cy+s*.32}q${s*.36} -${s*.5} ${s*.72} 0z" fill="#c9c5bc"/>`;
@@ -517,19 +539,20 @@ for(let i=0;i<N;i++){const d=document.createElement('div');d.className='pt';d.st
 const PAST=['#f4d6d3','#d9e6f5','#f1e3c4','#e6dcf1','#dcefd9','#ffffff','#fde2c8','#d4ecec','#efe0e8'];
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function grid(n,cols,x0,y0,w,h,fill){const rows=Math.ceil(n/cols),cell=Math.min(w/cols,h/rows),ox=x0+(w-cell*cols)/2,oy=y0+(h-cell*rows)/2;return Array.from({length:n},(_,i)=>fill(ox+(i%cols)*cell+cell/2,oy+Math.floor(i/cols)*cell+cell/2,cell,i))}
+function hemi(n,W,H){const cx=W/2,R=Math.min(W*.47,H*.86),cy=Math.min(H*.9,R+8),rows=4,r0=R*.42,dr=(R-r0)/(rows-1);const rs=[...Array(rows)].map((_,k)=>r0+k*dr);const tot=rs.reduce((a,b)=>a+b,0);let cnt=rs.map(r=>Math.round(n*r/tot));cnt[rows-1]+=n-cnt.reduce((a,b)=>a+b,0);const s=dr*.72;const out=[];rs.forEach((r,k)=>{for(let j=0;j<cnt[k];j++){const a=Math.PI*(1-(cnt[k]===1?.5:j/(cnt[k]-1)));out.push({a,x:cx+r*Math.cos(a),y:cy-r*Math.sin(a),w:s,h:s,r:'3px',bg:'#fff',o:1})}});return out.sort((p,q)=>q.a-p.a)}
 const STEPS=[
  {n:19579655,u:'人有選舉權',lg:'<span><i style="border-radius:50%"></i>每點 = 10 萬人，共 196 點</span>',lay:(W,H)=>grid(196,14,0,0,W,H,(x,y,c)=>({x,y,w:c*.56,h:c*.56,r:'50%',bg:'#fff',o:1}))},
- {n:19695,u:'人登記參選，搶 11,051 席',lg:'<span><i></i>會當選（55 格）</span><span><i style="border-radius:50%;opacity:.45"></i>會落選（43 人）</span><span>每個 = 200 人</span>',lay:(W,H)=>{const top=H*.56;return [...grid(55,11,0,0,W,top,(x,y,c)=>({x,y,w:c*.74,h:c*.74,r:'3px',bg:'#fff',o:1})),...grid(43,11,0,top+8,W,H-top-8,(x,y,c)=>({x,y,w:c*.5,h:c*.5,r:'50%',bg:'#fff',o:.45}))]}},
+ {n:19695,u:'人登記參選，搶 11,051 席',lg:'<span><i></i>議會席次 55 席</span><span><i style="border-radius:50%;opacity:.45"></i>會落選 43 人</span><span>每個 = 200 人</span>',lay:(W,H)=>{const top=H*.62;return [...hemi(55,W,top),...grid(43,15,0,top+10,W,H-top-10,(x,y,c)=>({x,y,w:c*.5,h:c*.5,r:'50%',bg:'#fff',o:.45}))]}},
  {n:8906,u:'種不同的選票',lg:'<span><i style="background:#f4d6d3"></i>每張 = 100 種選票，共 89 張</span>',lay:(W,H)=>grid(89,10,0,0,W,H,(x,y,c,i)=>({x,y,w:c*.82,h:c*.58,r:'2px',bg:PAST[i%9],o:1,rot:(rnd()-.5)*16}))},
- {n:18248,u:'個投開票所',lg:'<span><i style="border-radius:2px 2px 0 0"></i>每格 = 200 個投開票所，共 91 格</span><span>選務人員 31 萬 4,267 人</span>',lay:(W,H)=>grid(91,13,0,0,W,H,(x,y,c)=>({x,y,w:c*.7,h:c*.58,r:'6px 6px 1px 1px',bg:'#fff',o:1}))},
+ {n:18248,u:'個投開票所',lg:'<span><i style="border-radius:2px"></i>每格 = 200 個投開票所，共 91 格</span><span>選務人員 31 萬 4,267 人</span>',lay:(W,H)=>grid(91,13,0,0,W,H,(x,y,c)=>({x,y,w:c*.66,h:c*.66,r:'2px',bg:'#fff',o:1}))},
  {n:1,u:'張票，你的',lg:'<span>1,958 萬人的選舉，最後都由一張張這樣的票組成</span>',lay:(W,H)=>{const w=Math.min(W*.62,280);return [{x:W/2,y:H/2,w,h:w*.64,r:'4px',bg:'#fbfaf7',o:1}]}}
 ];
 let curStep=-1,curN=19579655,raf=0;
 function countTo(t){cancelAnimationFrame(raf);const f=curN,st=performance.now();const go=now=>{const k=Math.min(1,(now-st)/800),e=1-(1-k)**3;curN=f+(t-f)*e;$('#sn').textContent=fmt(curN);if(k<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)}
 function layoutViz(){if(curStep<0)return;const W=viz.clientWidth,H=viz.clientHeight;if(!W)return;seed=11;const L=STEPS[curStep].lay(W,H);
- PT.forEach((d,i)=>{const p=L[i]||{x:W/2,y:H/2,w:0,h:0,r:'50%',bg:'#fff',o:0};d.style.width=p.w+'px';d.style.height=p.h+'px';d.style.borderRadius=p.r;d.style.background=p.bg;d.style.opacity=p.o;d.style.transform=`translate(${p.x-p.w/2}px,${p.y-p.h/2}px) rotate(${p.rot||0}deg)`});
+ PT.forEach((d,i)=>{const p=L[i]||{x:W/2,y:H/2,w:0,h:0,r:'50%',bg:'#fff',o:0};d.style.width=p.w+'px';d.style.height=p.h+'px';d.style.borderRadius=p.r;d.style.backgroundColor=p.bg;d.style.opacity=p.o;d.style.transform=`translate(${p.x-p.w/2}px,${p.y-p.h/2}px) rotate(${p.rot||0}deg)`});
  const vb=$('#vb'),bw=Math.min(W*.62,280),bh=bw*.64;vb.style.cssText=`left:${W/2-bw/2}px;top:${H/2-bh/2}px;width:${bw}px;height:${bh}px`;vb.classList.toggle('on',curStep===4)}
-function setStep(i){if(i===curStep)return;curStep=i;const s=STEPS[i];countTo(s.n);$('#su').textContent=s.u;$('#lg').innerHTML=s.lg;document.querySelectorAll('.step').forEach((el,j)=>el.classList.toggle('on',j===i));layoutViz();if(i===4)setTimeout(thunk,1250)}
+function setStep(i){if(i===curStep)return;curStep=i;const s=STEPS[i];countTo(s.n);$('#su').textContent=s.u;$('#lg').innerHTML=s.lg;document.querySelectorAll('.step').forEach((el,j)=>el.classList.toggle('on',j===i));layoutViz()}
 const stepsEl=[...document.querySelectorAll('.step')];
 function pickStep(){const r=$('#sticky').getBoundingClientRect();const mob=matchMedia('(max-width:900px)').matches;const line=mob?(r.bottom+innerHeight)/2:r.top+r.height/2;let best=0,bd=1e9;stepsEl.forEach((el,i)=>{const b=el.getBoundingClientRect();const d=Math.abs(b.top+b.height/2-line);if(d<bd){bd=d;best=i}});setStep(best)}
 let tick=false;
@@ -579,7 +602,7 @@ let spot=-1;
 function showSpot(i,quiet){if(i===spot)return;spot=i;const p=SPOTS[i],k=1.28;const tx=Math.max(800-800*k,Math.min(0,400-p.x*k)),ty=Math.max(480-480*k,Math.min(0,240-p.y*k));$('#world').style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
  document.querySelectorAll('.hot').forEach(h=>{h.classList.toggle('on',+h.dataset.i===i);h.classList.toggle('dim',+h.dataset.i!==i)});
  $('#info').innerHTML=`<div class="in"><span class="bignum">${i+1}</span><span class="kick">${p.t}</span><h3 style="font-size:26px">${p.h}</h3><div class="who">${p.who.map((w,j)=>`<span style="animation-delay:${250+j*90}ms">${w}</span>`).join('')}</div><p>${p.b}</p></div><div class="chips">${SPOTS.map((q,j)=>`<button type="button" data-j="${j}" aria-pressed="${j===i}">${j+1} ${q.t}</button>`).join('')}</div>`;
- if(!quiet)swish()}
+ if(!quiet){play('blip',i);play('blip',i+2,.28)}}
 $('#scene').addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)showSpot(+h.dataset.i)});
 $('#scene').addEventListener('keydown',e=>{const h=e.target.closest('.hot');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showSpot(+h.dataset.i)}});
 $('#info').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b)showSpot(+b.dataset.j)});
@@ -602,35 +625,42 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function save(){try{localStorage.setItem('vote26-notes',JSON.stringify(notes))}catch(e){}}
 function renderTabs(){$('#issues').innerHTML=IS.map((x,i)=>`<button type="button" role="tab" data-i="${i}" aria-pressed="${i===tab}">${x[0]}</button>`).join('');
  $('#qcards').innerHTML=IS[tab][1].map((q,j)=>{const has=notes.some(n=>n.q===q);return `<div class="qc" style="animation-delay:${j*60}ms"><p>${q}</p><button type="button" data-q="${j}" ${has?'disabled':''}>${has?'已加入':'＋ 加入'}</button></div>`}).join('')}
-function renderPaper(newIdx){const d=new Date(2026,10,28);$('#paper').innerHTML=`<h3>投票前要問的問題</h3><div class="date">11/28（六）前讀完選舉公報</div>${notes.length?`<ol>${notes.map((n,i)=>`<li class="${n.done?'done':''}" style="${i===newIdx?'':'animation:none'}"><span><span class="tag">${esc(n.tag)}</span>${esc(n.q)}</span><button type="button" class="${n.done?'ck':''}" data-ck="${i}" aria-label="標記找到答案">${n.done?'✓ 找到了':'○'}</button><button type="button" data-rm="${i}" aria-label="刪除這題">×</button></li>`).join('')}</ol>`:`<p class="empty">筆記還是空的。從左邊挑題目，或寫下自己的問題。</p>`}`}
+const BOX='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="bx" d="M4 4.5c5-.6 11-.4 16 .3.4 5 .3 10-.2 15.2-5.3.4-10.6.3-15.6-.2-.5-5-.6-10.2-.2-15.3z"/><path class="ck" d="M6.5 12.5l4 4.5 9-11.5"/></svg>';
+function renderPaper(newIdx){const done=notes.filter(n=>n.done).length;const tags=[...new Set(notes.map(n=>n.tag))];
+ $('#paper').innerHTML=`<h3>投票前要問的問題</h3><div class="date">${notes.length?`已找到 ${done} / ${notes.length} 題的答案`:'11/28（六）前讀完選舉公報'}</div>${notes.length?tags.map(t=>`<h4>${esc(t)}</h4><ul>${notes.map((n,i)=>n.tag!==t?'':`<li class="${n.done?'done':''}${i===newIdx?' new':''}"><button type="button" class="cb" data-ck="${i}" role="checkbox" aria-checked="${n.done}" aria-label="找到答案">${BOX}</button><span>${esc(n.q)}</span><button type="button" class="rm" data-rm="${i}" aria-label="刪除這題">×</button></li>`).join('')}</ul>`).join(''):`<p class="empty">筆記還是空的。從左邊挑題目，或寫下自己的問題。</p>`}`}
 $('#issues').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;renderTabs()});
-$('#qcards').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;notes.push({tag:IS[tab][0],q:IS[tab][1][+b.dataset.q],done:false});save();renderTabs();renderPaper(notes.length-1);swish()});
-$('#paper').addEventListener('click',e=>{const c=e.target.closest('[data-ck]'),r=e.target.closest('[data-rm]');if(c){const n=notes[+c.dataset.ck];n.done=!n.done;if(n.done)thunk()}if(r)notes.splice(+r.dataset.rm,1);if(c||r){save();renderPaper();renderTabs()}});
-$('#ownForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownQ').value.trim();if(!v)return;notes.push({tag:'我自己的',q:v,done:false});$('#ownQ').value='';save();renderPaper(notes.length-1);swish()});
-$('#clear').addEventListener('click',()=>{notes=[];save();renderPaper();renderTabs()});
-$('#copy').addEventListener('click',async()=>{const t='投票前要問的問題\n'+notes.map((n,i)=>`${i+1}. [${n.tag}] ${n.q}${n.done?'（已找到答案）':''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copied').textContent='已複製'}catch(e){$('#copied').textContent='無法自動複製，請手動選取文字'}});
+$('#qcards').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;notes.push({tag:IS[tab][0],q:IS[tab][1][+b.dataset.q],done:false});save();renderTabs();renderPaper(notes.length-1);play('write',.55)});
+$('#paper').addEventListener('click',e=>{const c=e.target.closest('[data-ck]'),r=e.target.closest('[data-rm]');if(c){const n=notes[+c.dataset.ck];n.done=!n.done;if(n.done)play('write',.2)}if(r){notes.splice(+r.dataset.rm,1);play('page')}if(c||r){save();renderPaper();renderTabs()}});
+$('#ownForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownQ').value.trim();if(!v)return;notes.push({tag:'我自己的',q:v,done:false});$('#ownQ').value='';save();renderPaper(notes.length-1);play('write',.55)});
+$('#clear').addEventListener('click',()=>{notes=[];play('page');save();renderPaper();renderTabs()});
+$('#copy').addEventListener('click',async()=>{const t='投票前要問的問題\n'+[...new Set(notes.map(n=>n.tag))].map(g=>`\n【${g}】\n`+notes.filter(n=>n.tag===g).map(n=>`${n.done?'☑':'☐'} ${n.q}`).join('\n')).join('\n');try{await navigator.clipboard.writeText(t);$('#copied').textContent='已複製'}catch(e){$('#copied').textContent='無法自動複製，請手動選取文字'}});
 renderTabs();renderPaper();
 /* ---------- ch5 voting day stage ---------- */
-const clock=(cx,cy,h)=>`<circle cx="${cx}" cy="${cy}" r="26" fill="#fff" stroke="#141414" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${cx+Math.sin(a)*21}" y1="${cy-Math.cos(a)*21}" x2="${cx+Math.sin(a)*24}" y2="${cy-Math.cos(a)*24}" stroke="#141414" stroke-width="2"/>`}).join('')}<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-19}" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(h*Math.PI/6)*13}" y2="${cy-Math.cos(h*Math.PI/6)*13}" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
-const ZHENG=(x,y,k,cls)=>{const st=[`M${x} ${y}h22`,`M${x+11} ${y}v24`,`M${x+11} ${y+11}h9`,`M${x+3} ${y+11}v13`,`M${x} ${y+24}h22`];return st.slice(0,k).map((d,i)=>`<path class="${cls}" d="${d}" style="animation-delay:${i*.18}s"/>`).join('')};
-const BALLOTS=['#f4d6d3','#d9e6f5','#dcefd9','#fff'];
+const SH='rgba(70,45,20,.13)';
+const box=(x,y,w,h,f,r=0)=>`<rect x="${x+5}" y="${y+5}" width="${w}" height="${h}" rx="${r}" fill="${SH}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const clock=(cx,cy,h)=>`<circle cx="${cx+4}" cy="${cy+4}" r="29" fill="${SH}"/><circle cx="${cx}" cy="${cy}" r="29" fill="#2b2b2b"/><circle cx="${cx}" cy="${cy}" r="24" fill="#fff"/>${[0,3,6,9].map(k=>`<circle cx="${cx+Math.sin(k*Math.PI/6)*19}" cy="${cy-Math.cos(k*Math.PI/6)*19}" r="2" fill="#2b2b2b"/>`).join('')}<rect x="${cx-1.6}" y="${cy-18}" width="3.2" height="19" rx="1.6" fill="#2b2b2b"/><rect x="${cx-2.3}" y="${cy-13}" width="4.6" height="14" rx="2.3" fill="${RED}" transform="rotate(${h*30} ${cx} ${cy})"/><circle cx="${cx}" cy="${cy}" r="3" fill="#2b2b2b"/>`;
+const mb=(x,y,w,h,c)=>box(x,y,w,h,c,2)+`<rect x="${x+6}" y="${y+6}" width="${w-12}" height="6" fill="rgba(0,0,0,.16)"/><rect x="${x+6}" y="${y+18}" width="${(w-15)/2}" height="${h-24}" fill="rgba(0,0,0,.07)"/><rect x="${x+9+(w-15)/2}" y="${y+18}" width="${(w-15)/2}" height="${h-24}" fill="rgba(0,0,0,.07)"/>`;
+const ZHENG=(x,y,k)=>{const st=[`M${x} ${y}h22`,`M${x+11} ${y}v24`,`M${x+11} ${y+11}h9`,`M${x+3} ${y+11}v13`,`M${x} ${y+24}h22`];return st.slice(0,k).map(d=>`<path class="tk" d="${d}"/>`).join('')};
+const GROUND=`<rect x="0" y="250" width="520" height="50" fill="#ece5da"/>`;
+const TABLE=y=>`<rect x="40" y="${y}" width="440" height="14" fill="#b98a6a"/><rect x="40" y="${y+14}" width="440" height="5" fill="#9c7253"/><rect x="62" y="${y+19}" width="10" height="${300-y}" fill="#9c7253"/><rect x="448" y="${y+19}" width="10" height="${300-y}" fill="#9c7253"/>`;
+const BALLOTS=['#f4d6d3','#d9e6f5','#dcefd9','#fbfaf7'];
 const SCN=[
- `<rect x="0" y="270" width="520" height="60" fill="#ece5da"/><path d="M60 140 L170 80 L280 140z" fill="#b98a6a"/><rect x="75" y="140" width="190" height="130" fill="#f3e3d1"/><rect x="150" y="190" width="40" height="80" fill="#8a5a42"/><rect x="95" y="165" width="36" height="30" fill="#fff" opacity=".85"/><rect x="210" y="165" width="36" height="30" fill="#fff" opacity=".85"/><rect x="346" y="200" width="8" height="70" fill="#3a3a3a"/><rect x="320" y="168" width="60" height="40" rx="6" fill="${RED}"/><rect x="330" y="182" width="40" height="5" fill="#141414"/><g class="mail"><rect x="330" y="96" width="44" height="30" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M330 96l22 16 22-16" fill="none" stroke="#141414" stroke-width="2"/></g><g class="book"><rect x="400" y="200" width="70" height="66" fill="#fbfaf7" stroke="#141414" stroke-width="2"/><text x="435" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#141414">選舉公報</text><line x1="410" y1="240" x2="460" y2="240" stroke="#bbb"/><line x1="410" y1="250" x2="452" y2="250" stroke="#bbb"/></g><text x="352" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#141414" class="mail">投票通知單</text>`,
- `<rect x="0" y="270" width="520" height="60" fill="#ece5da"/><rect x="40" y="90" width="440" height="180" fill="#eadccb"/>${[0,1,2,3,4,5].map(i=>i===2||i===3?'':`<rect x="${64+i*68}" y="${120}" width="44" height="36" fill="#fff" opacity=".8"/>`).join('')}<rect x="150" y="64" width="220" height="30" fill="${RED}"/><text x="260" y="85" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Noto Serif TC,serif">第 0123 投開票所</text><rect x="206" y="176" width="108" height="94" fill="#3b3229"/><rect class="doorL" x="208" y="178" width="52" height="92" fill="#a87b58"/><rect class="doorR" x="260" y="178" width="52" height="92" fill="#a87b58"/>${clock(260,138,8)}<g class="walker"><circle cx="110" cy="214" r="9" fill="#141414"/><rect x="102" y="226" width="16" height="30" rx="6" fill="#141414"/><rect x="104" y="254" width="5" height="16" fill="#141414"/><rect x="111" y="254" width="5" height="16" fill="#141414"/></g>`,
- `<rect x="40" y="200" width="440" height="16" fill="#b98a6a"/><rect x="60" y="216" width="10" height="90" fill="#b98a6a"/><rect x="450" y="216" width="10" height="90" fill="#b98a6a"/><g><path d="M140 196 L250 186 L250 136 L140 146z" fill="#fbfaf7" stroke="#141414" stroke-width="2"/><path d="M250 186 L360 196 L360 146 L250 136z" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>${[0,1,2,3].map(i=>`<line x1="150" y1="${156+i*9}" x2="240" y2="${148+i*9}" stroke="#bbb"/><line x1="260" y1="${148+i*9}" x2="350" y2="${156+i*9}" stroke="#bbb"/>`).join('')}<text x="195" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#141414">選舉人名冊</text><path class="sign" d="M272 176 q8 -12 14 0 t14 -2 t12 2" stroke="#1d3fa6" stroke-width="2.5" fill="none"/></g><g class="idcard"><rect x="380" y="140" width="96" height="60" rx="6" fill="#dbe8f3" stroke="#141414" stroke-width="2"/><circle cx="402" cy="168" r="11" fill="#9fb4c7"/><line x1="420" y1="160" x2="466" y2="160" stroke="#7d8fa1" stroke-width="3"/><line x1="420" y1="172" x2="456" y2="172" stroke="#7d8fa1" stroke-width="3"/><text x="428" y="192" text-anchor="middle" font-size="11" fill="#141414">國民身分證</text></g>`,
- `<rect x="40" y="220" width="440" height="16" fill="#b98a6a"/><rect x="60" y="236" width="10" height="80" fill="#b98a6a"/><rect x="450" y="236" width="10" height="80" fill="#b98a6a"/>${BALLOTS.map((c,i)=>`<g class="deal" style="animation-delay:${i*.22}s"><rect x="${110+i*80}" y="140" width="72" height="76" rx="2" fill="${c}" stroke="#141414" stroke-width="1.5"/><rect x="${118+i*80}" y="150" width="56" height="8" fill="#141414" opacity=".25"/><rect x="${118+i*80}" y="168" width="25" height="40" fill="none" stroke="#141414" opacity=".4"/><rect x="${149+i*80}" y="168" width="25" height="40" fill="none" stroke="#141414" opacity=".4"/></g>`).join('')}<text x="260" y="118" text-anchor="middle" font-size="14" fill="#5c5a56">選舉票依種類分開領，年滿 18 歲另領公投票</text>`,
- `<path d="M110 60 L410 60 L440 290 L80 290z" fill="#e3ecf5"/><rect x="150" y="60" width="220" height="230" fill="#f2f6fa" stroke="#8aa0b6" stroke-width="2"/><path d="M110 60 L150 60 L150 290 L80 290z" fill="#d3dfeb" stroke="#8aa0b6" stroke-width="2"/><path d="M370 60 L410 60 L440 290 L370 290z" fill="#d3dfeb" stroke="#8aa0b6" stroke-width="2"/><text x="260" y="88" text-anchor="middle" font-size="16" font-weight="900" fill="#3b4f63" font-family="Noto Serif TC,serif">圈票處</text><rect x="165" y="210" width="190" height="14" fill="#b98a6a"/><g><rect x="185" y="118" width="150" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>${[0,1,2].map(i=>`<rect x="${193+i*45}" y="126" width="45" height="76" fill="none" stroke="#141414"/><text x="${215+i*45}" y="140" text-anchor="middle" font-size="11" fill="#141414">${i+1}</text><circle cx="${215+i*45}" cy="158" r="7" fill="#c9c5bc"/><line x1="${193+i*45}" y1="176" x2="${238+i*45}" y2="176" stroke="#141414"/>`).join('')}<g id="dayStamp"></g></g><g><rect x="310" y="226" width="18" height="30" rx="3" fill="#3a3a3a" transform="translate(0 -30)"/><rect x="306" y="222" width="26" height="8" rx="2" fill="${RED}" transform="translate(0 -30)"/></g>`,
- `<rect x="0" y="290" width="520" height="40" fill="#ece5da"/><rect x="160" y="150" width="200" height="140" fill="#fbfaf7" stroke="#141414" stroke-width="3"/><rect x="215" y="146" width="90" height="8" fill="#141414"/><text x="260" y="230" text-anchor="middle" font-size="24" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">票匭</text><rect x="160" y="250" width="200" height="10" fill="${RED}" opacity=".85"/><clipPath id="slot"><rect x="0" y="0" width="520" height="150"/></clipPath><g clip-path="url(#slot)"><g class="drop"><rect x="236" y="40" width="48" height="66" fill="#d9e6f5" stroke="#141414" stroke-width="1.5"/><line x1="236" y1="73" x2="284" y2="73" stroke="#141414" stroke-dasharray="3 2"/></g></g>`,
- `<rect x="70" y="70" width="380" height="200" rx="6" fill="#fff" stroke="#141414" stroke-width="3"/><text x="96" y="104" font-size="15" font-weight="700" fill="#141414">計票板</text>${clock(410,108,4)}<text x="96" y="160" font-size="20" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">1 號</text><text x="96" y="228" font-size="20" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">2 號</text><g fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round">${ZHENG(160,140,5,'tk')}${ZHENG(196,140,5,'tk t2')}${ZHENG(232,140,3,'tk t3')}${ZHENG(160,208,5,'tk')}${ZHENG(196,208,5,'tk t2')}${ZHENG(232,208,2,'tk t3')}</g><text x="260" y="300" text-anchor="middle" font-size="14" fill="#5c5a56">唱一票、寫一筆：「正」字的五筆剛好是五票</text>`,
- `<rect x="90" y="60" width="340" height="230" rx="6" fill="#c9a77c"/><rect x="100" y="70" width="320" height="210" rx="3" fill="#d9bb93"/><g class="notice"><rect x="160" y="86" width="200" height="180" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/><text x="260" y="118" text-anchor="middle" font-size="18" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">當選人名單</text>${[0,1,2,3,4].map(i=>`<line x1="180" y1="${140+i*20}" x2="${330-i*12}" y2="${140+i*20}" stroke="#9b968c" stroke-width="3"/>`).join('')}<g class="seal">${stamp(316,236,18)}</g></g><circle cx="168" cy="92" r="5" fill="${RED}"/><circle cx="352" cy="92" r="5" fill="${RED}"/>`
+ GROUND+`<path d="M60 135 L170 75 L280 135z" fill="#b98a6a"/><rect x="75" y="135" width="190" height="115" fill="#f3e3d1"/><rect x="245" y="135" width="20" height="115" fill="rgba(0,0,0,.05)"/><rect x="150" y="190" width="40" height="60" fill="#8a5a42"/><rect x="95" y="160" width="36" height="28" fill="#fff" opacity=".85"/><rect x="210" y="160" width="36" height="28" fill="#fff" opacity=".85"/><rect x="346" y="192" width="8" height="58" fill="#4a4a4a"/>${box(320,158,60,38,RED,6)}<rect x="332" y="171" width="36" height="5" rx="2" fill="#7a1016"/><g class="mail">${box(330,90,44,30,'#fff')}<path d="M330 90 L352 107 L374 90z" fill="#e6dfd2"/><text x="352" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2b2b">投票通知單</text></g><g class="book">${box(400,184,72,66,'#fbfaf7')}<rect x="400" y="184" width="72" height="18" fill="${RED}"/><text x="436" y="197" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">選舉公報</text>${[0,1,2].map(k=>`<rect x="410" y="${212+k*10}" width="${52-k*8}" height="3" fill="#ddd5c8"/>`).join('')}</g>`,
+ GROUND+`<rect x="40" y="90" width="440" height="160" fill="#eadccb"/><rect x="40" y="90" width="440" height="10" fill="#d9c7b2"/>${[0,1,4,5].map(i=>`<rect x="${64+i*68}" y="118" width="44" height="34" fill="#fff" opacity=".8"/><rect x="${64+i*68}" y="186" width="44" height="34" fill="#fff" opacity=".8"/>`).join('')}${box(150,58,220,32,RED)}<text x="260" y="80" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Noto Serif TC,serif">第 0123 投開票所</text><rect x="204" y="166" width="112" height="84" fill="#3b3229"/><rect class="doorL" x="208" y="170" width="52" height="80" fill="#a87b58"/><rect class="doorR" x="260" y="170" width="52" height="80" fill="#a87b58"/>${clock(260,128,8)}<g class="walker"><circle cx="110" cy="206" r="9" fill="#3b4f63"/><rect x="102" y="218" width="16" height="22" rx="6" fill="#3b4f63"/><rect x="104" y="236" width="5" height="14" fill="#3b4f63"/><rect x="111" y="236" width="5" height="14" fill="#3b4f63"/></g>`,
+ TABLE(196)+`<path d="M145 190 L253 182 L253 128 L145 136z" fill="${SH}" transform="translate(5 5)"/><path d="M145 190 L253 182 L253 128 L145 136z" fill="#fbfaf7"/><path d="M253 182 L361 190 L361 136 L253 128z" fill="#f2eee6"/><rect x="250" y="128" width="6" height="56" fill="#d9d1c4"/>${[0,1,2,3].map(i=>`<rect x="157" y="${146+i*9}" width="84" height="2.5" fill="#ddd5c8" transform="rotate(-4 157 ${146+i*9})"/><rect x="265" y="${139+i*9}" width="84" height="2.5" fill="#ddd5c8" transform="rotate(4 265 ${139+i*9})"/>`).join('')}<text x="199" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2b2b">選舉人名冊</text><path class="sign" d="M275 174 q8 -12 14 0 t14 -2 t12 2" stroke="#1d3fa6" stroke-width="2.5" fill="none" stroke-linecap="round"/><g class="idcard">${box(384,130,96,60,'#dbe8f3',6)}<rect x="384" y="130" width="96" height="14" rx="6" fill="#bcd2e6"/><circle cx="406" cy="166" r="11" fill="#9fb4c7"/><rect x="424" y="158" width="44" height="4" rx="2" fill="#7d8fa1"/><rect x="424" y="170" width="32" height="4" rx="2" fill="#7d8fa1"/><text x="432" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#2b2b2b">國民身分證</text></g>`,
+ TABLE(214)+BALLOTS.map((c,i)=>`<g class="deal" style="animation-delay:${i*.22}s">${mb(108+i*80,132,72,76,c)}</g>`).join('')+`<text x="260" y="112" text-anchor="middle" font-size="14" fill="#5c5a56">選舉票依種類分開領，年滿 18 歲另領公投票</text>`,
+ `<path d="M110 40 L150 40 L150 250 L78 250z" fill="#c9d8e6"/><path d="M370 40 L410 40 L442 250 L370 250z" fill="#c9d8e6"/><rect x="150" y="40" width="220" height="210" fill="#e6eef5"/><rect x="150" y="40" width="220" height="26" fill="#d3dfeb"/><text x="260" y="59" text-anchor="middle" font-size="15" font-weight="900" fill="#3b4f63" font-family="Noto Serif TC,serif">圈票處</text><rect x="160" y="206" width="200" height="12" fill="#b98a6a"/><rect x="160" y="218" width="200" height="4" fill="#9c7253"/>${box(185,104,150,98,'#fbfaf7')}${[0,1,2].map(i=>`<rect x="${191+i*47}" y="112" width="44" height="84" fill="rgba(0,0,0,.05)"/><rect x="${191+i*47}" y="112" width="44" height="14" fill="rgba(0,0,0,.08)"/><text x="${213+i*47}" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#2b2b2b">${i+1}</text><circle cx="${213+i*47}" cy="142" r="8" fill="#c9c5bc"/><rect x="${191+i*47}" y="160" width="44" height="2" fill="rgba(0,0,0,.1)"/>`).join('')}<g id="dayStamp"></g><rect x="338" y="172" width="16" height="26" rx="3" fill="#3a3a3a"/><rect x="334" y="196" width="24" height="9" rx="2" fill="${RED}"/>`,
+ GROUND+`${box(160,140,200,110,'#fbfaf7')}<rect x="340" y="140" width="20" height="110" fill="rgba(0,0,0,.05)"/><rect x="152" y="130" width="216" height="14" rx="2" fill="#2b2b2b"/><rect x="214" y="135" width="92" height="5" fill="#000"/><text x="260" y="196" text-anchor="middle" font-size="24" font-weight="900" fill="#2b2b2b" font-family="Noto Serif TC,serif">票匭</text><rect x="160" y="218" width="200" height="10" fill="${RED}"/><clipPath id="slot"><rect x="0" y="0" width="520" height="136"/></clipPath><g clip-path="url(#slot)"><g class="drop"><rect x="236" y="34" width="48" height="66" fill="#d9e6f5"/><rect x="236" y="66" width="48" height="2" fill="rgba(0,0,0,.15)"/></g></g>`,
+ `<rect x="74" y="64" width="380" height="190" rx="8" fill="${SH}"/><rect x="70" y="60" width="380" height="190" rx="8" fill="#2b2b2b"/><rect x="78" y="68" width="364" height="174" rx="3" fill="#fff"/><text x="98" y="98" font-size="15" font-weight="700" fill="#2b2b2b">計票板</text>${clock(400,106,4)}<rect x="98" y="166" width="324" height="2" fill="#eee9e0"/><text x="98" y="152" font-size="20" font-weight="900" fill="#2b2b2b" font-family="Noto Serif TC,serif">1 號</text><text x="98" y="216" font-size="20" font-weight="900" fill="#2b2b2b" font-family="Noto Serif TC,serif">2 號</text><g fill="none" stroke="${RED}" stroke-width="3.2" stroke-linecap="round">${ZHENG(160,130,5)}${ZHENG(196,130,5)}${ZHENG(232,130,3)}${ZHENG(160,194,5)}${ZHENG(196,194,5)}${ZHENG(232,194,2)}</g><text x="260" y="282" text-anchor="middle" font-size="14" fill="#5c5a56">唱一票、寫一筆：「正」字的五筆剛好是五票</text>`,
+ `<rect x="94" y="56" width="340" height="210" rx="6" fill="${SH}"/><rect x="90" y="52" width="340" height="210" rx="6" fill="#b98a6a"/><rect x="100" y="62" width="320" height="190" rx="3" fill="#d9bb93"/><g class="notice">${box(160,78,200,164,'#fbfaf7')}<rect x="160" y="78" width="200" height="34" fill="#f1ece2"/><text x="260" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#2b2b2b" font-family="Noto Serif TC,serif">當選人名單</text>${[0,1,2,3,4].map(i=>`<rect x="180" y="${128+i*18}" width="${150-i*12}" height="4" rx="2" fill="#cfc8bc"/>`).join('')}<g class="seal">${stamp(318,214,17)}</g><circle cx="170" cy="86" r="5" fill="${RED}"/><circle cx="350" cy="86" r="5" fill="${RED}"/></g>`
 ];
 const CAP=[
- ['11/25（三）前','公報與通知單送到家','選舉公報上有每位候選人的號次、學經歷與政見，是比較候選人最完整的一手資料；投票通知單上寫著你的投票所地點。'],
+ ['11/25（三）前送達','公報與通知單送到家','選舉公報上有每位候選人的號次、學經歷與政見，是比較候選人最完整的一手資料；投票通知單上寫著你的投票所地點。'],
  ['11/28（六）08:00','投票所開門','依戶籍地到指定的投票所，多半設在學校或活動中心。投票時間到下午 4 點。'],
- ['步驟 1','核對身分','出示國民身分證，工作人員在選舉人名冊上找到你，你在名冊上蓋章；沒帶印章可以簽名。'],
- ['步驟 2','領取選票','選舉票依種類分開領取，年滿 18 歲另外領公投票。拿到後先確認張數。'],
- ['步驟 3','在圈票處圈選','只能用選委會準備的圈選章，每張選舉票只圈一人。點「蓋章」試試看。'],
- ['步驟 4','投入票匭','把選票摺好，投入對應的票匭。圈好的票不給別人看，也不帶出投票所。'],
+ ['11/28（六）08:00–16:00','步驟 1：核對身分','出示國民身分證，工作人員在選舉人名冊上找到你，你在名冊上蓋章；沒帶印章可以簽名。'],
+ ['11/28（六）08:00–16:00','步驟 2：領取選票','選舉票依種類分開領取，年滿 18 歲另外領公投票。拿到後先確認張數。'],
+ ['11/28（六）08:00–16:00','步驟 3：在圈票處圈選','只能用選委會準備的圈選章，每張選舉票只圈一人。點「蓋章」試試看。'],
+ ['11/28（六）08:00–16:00','步驟 4：投入票匭','把選票摺好，投入對應的票匭。圈好的票不給別人看，也不帶出投票所。'],
  ['11/28（六）16:00','投票截止，原地開票','投票所原地變成開票所。工作人員一張張唱票，在計票板上用「正」字記票，民眾可以在場觀看。'],
  ['12/4（五）','公告當選人名單','選委會公告當選人。差距過小的選區，落選人可依法聲請重新計票，正如 248 比 247 的那一里。']
 ];
@@ -640,7 +670,7 @@ stage.innerHTML=`<style>
 .sc.on .book{animation:fadeUp .6s .5s both}@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .doorL,.doorR{transform-box:fill-box;transition:transform 1s .3s cubic-bezier(.65,0,.35,1)}.doorL{transform-origin:left center}.doorR{transform-origin:right center}
 .sc.on .doorL,.sc.on .doorR{transform:scaleX(.12)}
-.sc.on .walker{animation:walk 2s .6s ease-in-out both}@keyframes walk{from{transform:translateX(-90px)}to{transform:translateX(130px)}}
+.sc.on .walker{animation:walk 2s .6s ease-in-out both}@keyframes walk{from{transform:translateX(-90px)}to{transform:translateX(62px)}}
 .sc.on .idcard{animation:fadeUp .6s both}.sign{stroke-dasharray:80;stroke-dashoffset:80}.sc.on .sign{animation:draw 1s .6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
 .sc.on .deal{animation:deal .6s cubic-bezier(.2,1.2,.4,1) both}@keyframes deal{from{transform:translate(0,-140px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 .sc.on .drop{animation:drop 1.6s .3s cubic-bezier(.6,0,.4,1) both}@keyframes drop{0%{transform:translateY(-60px)}45%{transform:translateY(0)}100%{transform:translateY(130px)}}
@@ -649,6 +679,7 @@ stage.innerHTML=`<style>
 </style>`+SCN.map((s,i)=>`<g class="sc" data-i="${i}">${s}</g>`).join('');
 /* stagger tally strokes: set delays per row */
 stage.querySelectorAll('.sc[data-i="6"] .tk').forEach((p,i)=>{p.style.animationDelay=(i*.16)+'s'});
+const DSFX=[()=>play('page'),()=>{},()=>play('write',.8,.6),()=>play('page'),()=>{},()=>play('knock',1.0),()=>play('write',4.4,.05),()=>play('thunk',.9)];
 let si=-1;
 function goStage(i){si=Math.max(0,Math.min(7,i));stage.querySelectorAll('.sc').forEach(g=>{g.classList.remove('on')});const g=stage.querySelector(`.sc[data-i="${si}"]`);void g.getBoundingClientRect();requestAnimationFrame(()=>g.classList.add('on'));
  $('#cTm').textContent=CAP[si][0];$('#cH').textContent=CAP[si][1];$('#cP').textContent=CAP[si][2];
@@ -656,9 +687,9 @@ function goStage(i){si=Math.max(0,Math.min(7,i));stage.querySelectorAll('.sc').f
  const act=$('#act');act.hidden=si!==4;act.textContent='在 2 號蓋章';$('#dayStamp').innerHTML='';
  document.querySelectorAll('#tl button').forEach(b=>b.classList.toggle('on',+b.dataset.s===si));
  $('#sdots').innerHTML=CAP.map((_,j)=>`<i class="${j<=si?'on':''}"></i>`).join('')}
-$('#prev').addEventListener('click',()=>{goStage(si-1);swish()});
-$('#next').addEventListener('click',()=>{goStage(si+1);swish()});
-$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){goStage(+b.dataset.s);swish()}});
+$('#prev').addEventListener('click',()=>{goStage(si-1);DSFX[si]()});
+$('#next').addEventListener('click',()=>{goStage(si+1);DSFX[si]()});
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){goStage(+b.dataset.s);DSFX[si]()}});
 $('#act').addEventListener('click',()=>{$('#dayStamp').innerHTML=stamp(260,190,12,'stamp-in');thunk()});
 goStage(0);
 /* ---------- ch6 turnout ---------- */
@@ -667,7 +698,8 @@ $('#bars').innerHTML=TO.map(r=>`<div class="bar ${r[2]?'local':''}"><span>${r[0]
 const ELEC=19579655,ppl=$('#people');
 const fig='<svg viewBox="0 0 20 40"><path d="M10 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM3 14h14l-2 12h-2l-1 14h-4l-1-14h-2z"/></svg>';
 ppl.innerHTML=Array.from({length:10},()=>`<div>${fig}</div>`).join('');
-function rate(){const r=+$('#rate').value;$('#pv').textContent=r+'%';$('#mkv').textContent=r+'%';$('#bars').style.setProperty('--m',r+'%');$('#voted').textContent=fmt(ELEC*r/100);$('#absent').textContent=fmt(ELEC*(100-r)/100);const dd=ELEC*(r-59.86)/100;$('#delta').innerHTML=`和 2022 年直轄市長選舉的 59.86% 相比，${dd>=0?'多':'少'}了約 <b>${fmt(Math.abs(dd)/1e4)} 萬人</b>去投票。`;const on=Math.round(r/10);[...ppl.children].forEach((d,i)=>d.classList.toggle('off',i>=on))}
+let lastOn=-1;
+function rate(){const r=+$('#rate').value;$('#pv').textContent=r+'%';$('#mkv').textContent=r+'%';$('#bars').style.setProperty('--m',r+'%');$('#voted').textContent=fmt(ELEC*r/100);$('#absent').textContent=fmt(ELEC*(100-r)/100);const dd=ELEC*(r-59.86)/100;$('#delta').innerHTML=`和 2022 年直轄市長選舉的 59.86% 相比，${dd>=0?'多':'少'}了約 <b>${fmt(Math.abs(dd)/1e4)} 萬人</b>去投票。`;const on=Math.round(r/10);if(on!==lastOn){sfx('tick',700+on*110);lastOn=on}[...ppl.children].forEach((d,i)=>d.classList.toggle('off',i>=on))}
 $('#rate').addEventListener('input',rate);rate();
 /* ---------- ch7 game ---------- */
 function ballotSVG(o){const n=3,W=330,H=230,pad=12,cw=(W-pad*2)/n,top=40;
@@ -696,7 +728,7 @@ function answer(a){const it=G[gi],ok=a===it.a;res.push(ok);if(ok)score++;chime(o
  $('#fb').innerHTML=`<div class="r ${ok?'ok':''}">${ok?'判斷正確':'再想想'}：${it.a?'有效票':'無效票'}</div><p>${it.r}</p>${last?`<p style="font-weight:700">你判對了 ${score} / ${G.length} 張。${score>=8?'可以去當監察員了。':'每一張爭議票，都可能是某個里的那一票。'}</p><button class="next" type="button" id="gAgain">重新開票</button>`:`<button class="next" type="button" id="gNext">下一張</button>`}`;
  $('#prog').innerHTML=G.map((_,i)=>`<i class="${i<res.length?(res[i]?'y':'n'):''}"></i>`).join('')}
 $('#bValid').addEventListener('click',()=>answer(1));$('#bInvalid').addEventListener('click',()=>answer(0));
-$('#fb').addEventListener('click',e=>{if(e.target.id==='gNext'){gi++;gRender();$('#fb').innerHTML=''}if(e.target.id==='gAgain'){gi=0;score=0;res=[];gRender();$('#fb').innerHTML='<p style="margin-top:16px;color:var(--mute)">再來一輪。</p>'}});
+$('#fb').addEventListener('click',e=>{if(e.target.id==='gNext'){gi++;gRender();swish();$('#fb').innerHTML=''}if(e.target.id==='gAgain'){gi=0;score=0;res=[];gRender();$('#fb').innerHTML='<p style="margin-top:16px;color:var(--mute)">再來一輪。</p>'}});
 gRender();
 /* ---------- AI declaration ---------- */
 const AI=[['選題與切入角度',1,'AI 提出角度，作者選定「一票之差」'],['資料蒐集',1,'AI 網路搜尋，作者對照原始來源'],['文字撰寫',0,'AI 撰寫初稿，作者修訂'],['互動設計與程式',1,'AI 撰寫程式，作者提出 10 項修改方向'],['插畫、圖表、音效',0,'SVG 與 Web Audio 程式繪製、合成'],['事實查核與定稿',2,'作者負責，並對內容負責']];
