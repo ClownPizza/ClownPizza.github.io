@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>一票之差 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a civic explainer, calm, with one loud red mark
+   IDEA   the journey of one paper ballot, stamped with the red 卜 seal; everything is printed on ballot paper
+   PICTURE a sample ballot stamped 248 : 247, then particles, ballot cards, a street, a polling-day stage
+   COLOUR white paper, black print, stamp-pad red; light theme only
+   TYPE   Noto Serif TC 900 + Noto Sans TC; LXGW WenKai TC for the handwritten note
+   LAYOUT each chapter: a question as title, a working figure, a bridge to the next question */
+:root{color-scheme:light only;--bg:#ffffff;--ink:#141414;--mute:#5c5a56;--line:#e2dfd8;--red:#d01f2a;--wash:#fbeceb;--card:#f6f5f2;--paper:#fbfaf7}
+html,body{background:#fff;color:#141414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:38em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.lede{font-size:18px;color:var(--mute)}
+.kick{color:var(--red);font-weight:700;font-size:15px;margin-bottom:10px;display:block}
+.src{font-size:13px;color:var(--mute);margin:14px 0 0}
+.gray{background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bridge{display:flex;justify-content:flex-end;margin-top:36px}
+.bridge a{display:inline-flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--red);padding:6px 0;font-weight:700}
+.bridge a span{color:var(--red)}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;color:var(--mute);transition:background .3s,color .3s}
+nav a.on{background:var(--ink);color:#fff}
+nav a.brand{color:var(--red);font-weight:900}
+#bar{position:absolute;left:0;bottom:-1px;height:3px;background:var(--red);width:0}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.big{white-space:nowrap;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(60px,8.6vw,124px);line-height:1;letter-spacing:-.03em;margin:8px 0 16px}
+.big b{color:var(--red)}
+.ballotfig svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+.pill{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--red);color:var(--red);background:#fff;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:700}
+.pill:hover{background:var(--wash)}
+.stamp-in{animation:thunk .28s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thunk{0%{transform:scale(1.9);opacity:0}100%{transform:scale(1);opacity:.92}}
+/* ch1 scrolly */
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.sticky{position:sticky;top:max(76px,calc(50vh - 280px));height:560px;background:var(--red);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;padding:22px 24px}
+.sticky .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(40px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.sticky .u{font-size:18px;font-weight:700;margin-top:6px}
+#viz{position:relative;flex:1;margin:16px 0 12px}
+.pt{position:absolute;left:0;top:0;width:0;height:0;background:#fff;opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),width .9s cubic-bezier(.65,0,.35,1),height .9s cubic-bezier(.65,0,.35,1),border-radius .9s,opacity .6s,background-color .6s}
+#vb{position:absolute;z-index:2;opacity:0;transition:opacity .4s}
+#vb.on{opacity:1;transition-delay:.8s}
+#vb svg{width:100%;height:100%;display:block}
+#vb .st{opacity:0;transform:scale(1.9);transform-box:fill-box;transform-origin:center}
+#vb.on .st{animation:thunk .3s 1.2s cubic-bezier(.2,1.6,.4,1) forwards}
+.legend{font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px;min-height:24px}
+.legend i{display:inline-block;width:12px;height:12px;background:#fff;margin-right:6px;vertical-align:-1px}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;border-left:3px solid var(--line);padding-left:22px;transition:border-color .3s,opacity .3s;opacity:.45}
+.step.on{border-color:var(--red);opacity:1}
+.step .k{font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;margin-bottom:6px}
+/* ch2 ballots */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.col{display:flex;flex-direction:column}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.q{font-weight:700;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;min-height:44px;font-size:15px;text-align:left;transition:all .2s}
+.seg button[aria-pressed=true]{border-color:var(--red);background:var(--wash);color:var(--red);font-weight:700}
+.stackfig{background:#fff;border-radius:8px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.pile{position:relative;margin:30px auto 16px;width:min(80%,420px);height:310px}
+.slip{position:absolute;left:0;right:0;top:0;height:150px;border-radius:4px;border:1px solid rgba(0,0,0,.18);box-shadow:0 6px 14px rgba(0,0,0,.12);color:#1a1a1a;padding:5px 16px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .6s cubic-bezier(.65,0,.35,1),opacity .5s ease-in-out}
+.slip .t{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;line-height:1.3}
+.slip .s{font-size:13px;opacity:.75}
+.slip.ghost{background:repeating-linear-gradient(135deg,#fff 0 8px,#f4f2ee 8px 16px)!important;border:2px dashed #b9b4aa;box-shadow:none;color:#8a867e}
+.slip.ghost .s{font-weight:700;color:var(--red);opacity:1}
+.tally{padding:0 20px 20px;display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+.tally .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:56px;line-height:1;color:var(--red);display:inline-block}
+.tally .n.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.3)}}
+.list{margin:0;padding:0;list-style:none;font-size:15px;flex:1;min-width:14em}
+.list li{padding:6px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.list li i{flex:none;width:14px;height:14px;border-radius:3px;margin-top:6px;border:1px solid rgba(0,0,0,.2)}
+.list li.lock{color:#8a867e}
+.list li.lock i{border:1.5px dashed #b9b4aa;background:#fff!important}
+.msg{text-align:center;font-size:15px;color:var(--mute);margin:0 auto 16px;max-width:30em;padding:0 16px;word-break:keep-all;overflow-wrap:anywhere}
+/* ch3 street */
+.street{position:relative;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.street svg{display:block;width:100%;height:auto}
+#world{transition:transform .9s cubic-bezier(.65,0,.35,1)}
+.hot{cursor:pointer}
+.hot circle.p{fill:var(--red);stroke:#fff;stroke-width:3;transition:fill .3s}
+.hot text{fill:#fff;font:700 15px "Noto Sans TC",sans-serif;pointer-events:none}
+.hot.on circle.p{fill:#141414}
+.hot.dim{opacity:.55}
+.hot:focus{outline:none}
+.hot:focus-visible circle.p{stroke:#141414;stroke-width:5}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pl 2.2s ease-out infinite}
+@keyframes pl{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.2);opacity:0}}
+.info{border-top:4px solid var(--red);padding:20px 0 0;overflow:hidden}
+.info .in{animation:slideIn .55s cubic-bezier(.2,.8,.2,1) both}
+.info .bignum{font-family:"Noto Serif TC",serif;font-weight:900;font-size:64px;line-height:1;color:var(--red);float:right;margin-left:12px;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+.who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.who span{font-size:14px;border:1px solid var(--red);color:var(--red);border-radius:99px;padding:2px 10px;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;min-height:44px;font-size:15px;transition:all .2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ch4 notes */
+.notes{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.qcards{display:grid;gap:10px;margin-top:16px}
+.qc{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;animation:slideUp .35s both}
+.qc p{margin:0;font-size:15px}
+.qc button{flex:none;border:1.5px solid var(--red);color:var(--red);background:#fff;border-radius:99px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px}
+.qc button[disabled]{border-color:var(--line);color:var(--mute);cursor:default}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.own{display:flex;gap:8px;margin-top:14px}
+.own input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;min-height:44px}
+.own button{border:0;background:var(--ink);color:#fff;border-radius:8px;padding:0 16px;min-height:44px;font-weight:700}
+.paper{position:relative;background:#fffdf6;color:#26231f;border-radius:2px;padding:34px 22px 28px 64px;box-shadow:0 2px 0 #e8e2d2,0 4px 0 #f3eedf,0 18px 30px rgba(0,0,0,.12);transform:rotate(.6deg);background-image:linear-gradient(90deg,transparent 46px,#f2a7a7 46px,#f2a7a7 48px,transparent 48px),repeating-linear-gradient(#fffdf6 0 35px,#cfdcef 35px 36px);background-position:0 0,0 34px;min-height:460px;font-family:"LXGW WenKai TC","Kaiti TC",cursive}
+.paper::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(208,31,42,.18);transform:rotate(-3deg)}
+.paper h3{font-family:"LXGW WenKai TC",cursive;font-weight:700;font-size:24px;line-height:36px;margin:0 0 0}
+.paper .date{font-size:15px;line-height:36px;color:#6b665c}
+.paper ol{margin:0;padding:0;list-style:none;counter-reset:q}
+.paper li{counter-increment:q;font-size:18px;line-height:36px;position:relative;display:flex;gap:6px;align-items:flex-start;animation:write .5s both}
+.paper li::before{content:counter(q)".";position:absolute;left:-30px;color:var(--red);font-weight:700}
+.paper li span{flex:1}
+.paper li.done span{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:#8a857a}
+.paper li button{flex:none;border:0;background:none;font-size:15px;line-height:36px;padding:0 4px;color:#8a857a;font-family:"Noto Sans TC",sans-serif}
+.paper li button.ck{color:var(--red)}
+.paper .tag{font-size:13px;color:var(--red);margin-right:4px}
+.paper .empty{font-size:18px;line-height:36px;color:#9b968c}
+@keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.ptools{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.ptools button{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:700}
+/* ch5 day */
+.dayg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start}
+.stage{position:sticky;top:76px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;background:linear-gradient(#fdf1ec,#fff 70%)}
+.sc{opacity:0;transition:opacity .45s;pointer-events:none}
+.sc.on{opacity:1;pointer-events:auto}
+.cap{padding:16px 20px 20px;border-top:1px solid var(--line)}
+.cap .tm{color:var(--red);font-weight:700;font-size:15px}
+.cap h3{margin:2px 0 6px}
+.cap p{margin:0 0 12px;font-size:15px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl button{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:8px 16px;min-height:44px;font-weight:700}
+.ctl button.go{background:var(--red);border-color:var(--red);color:#fff}
+.ctl button:disabled{opacity:.35;cursor:default}
+.dots5{display:flex;gap:5px;margin-left:auto}
+.dots5 i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots5 i.on{background:var(--red)}
+.tl h4{font-size:14px;color:var(--mute);margin:18px 0 6px;font-weight:700}
+.tl h4:first-child{margin-top:0}
+.tl button{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:6px;min-height:52px;align-items:center;transition:all .25s}
+.tl button b{font-family:"Noto Serif TC",serif;font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl button.sub{grid-template-columns:2em minmax(0,1fr);margin-left:2.2em;width:calc(100% - 2.2em)}
+.tl button.sub b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid currentColor;font-family:"Noto Sans TC",sans-serif;font-size:14px}
+.tl button:hover{border-color:var(--ink)}
+.tl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl button.on b{color:#fff}
+.tl .grp{font-size:13px;color:var(--mute);margin:4px 0 6px 2.2em}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:28px}
+.rule{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.rule svg{flex:none;width:40px;height:40px}
+.rule b{display:block}
+.rule span{font-size:14px;color:var(--mute)}
+/* ch6 turnout */
+.tgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.bars{display:grid;gap:10px;position:relative}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.8em;gap:12px;align-items:center;font-size:15px}
+.bar .tr{position:relative;height:24px;background:#ece9e3;border-radius:3px}
+.bar .fl{height:100%;background:#9b978f;border-radius:3px}
+.bar.local .fl{background:var(--red)}
+.bar .tr::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--m,60%);border-left:2px dashed var(--ink);transition:left .25s}
+.bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.mk{font-size:14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.note{background:#fff;border-left:4px solid var(--red);padding:14px 16px;margin-top:20px;font-size:15px}
+.note p{margin:0}
+.tpanel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column}
+.people{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:14px 0 18px;max-width:420px}
+.people svg{width:100%;height:auto;display:block}
+.people path{fill:var(--red);transition:fill .3s}
+.people .off path{fill:#e2dfd8}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.readout b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(24px,2.6vw,32px);font-variant-numeric:tabular-nums;line-height:1.2}
+.readout span{font-size:14px;color:var(--mute)}
+/* ch7 game */
+.game{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.desk{background:#e9e4da;border-radius:8px;padding:clamp(16px,3vw,32px)}
+.desk svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.desk svg.in{animation:slideUp .35s both}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.verdict button{min-height:56px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:900;font-size:18px}
+.verdict button:hover{background:var(--card)}
+.verdict button:disabled{opacity:.45;cursor:default}
+.fb{min-height:150px}
+.fb .r{font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;margin-bottom:6px}
+.fb .r.ok{color:var(--red)}
+.prog{display:flex;gap:6px;margin-bottom:14px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.y{background:var(--red)}
+.prog i.n{background:#9b978f}
+.prog i.c{background:var(--ink)}
+.next{border:0;background:var(--red);color:#fff;border-radius:8px;padding:12px 20px;min-height:44px;font-weight:700;margin-top:6px}
+/* method */
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;margin-top:24px}
+.tech div{border-top:3px solid var(--ink);padding-top:12px}
+.tech b{display:block;font-size:17px;margin-bottom:4px}
+.tech span{font-size:15px;color:var(--mute)}
+/* AI footer */
+footer{min-height:100vh;min-height:100svh;background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center}
+footer .band{width:100%}
+footer h2{font-size:clamp(32px,5vw,56px);margin-bottom:12px}
+footer p{color:#fff}
+.decl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.form{background:var(--paper);color:#1a1a1a;border-radius:6px;padding:clamp(16px,2.5vw,28px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.form h3{font-size:19px;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.form h3 small{font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:13px;color:#6b6862}
+.ftable{width:100%;border-collapse:collapse;font-size:14px}
+.ftable th,.ftable td{border:1.5px solid #1a1a1a;padding:7px 6px;text-align:center;vertical-align:middle}
+.ftable th{font-weight:700;background:#efede7}
+.ftable td:first-child{text-align:left;font-weight:700;width:34%}
+.ftable td.nt{font-size:12.5px;text-align:left;color:#444;font-weight:400}
+.ftable svg{width:30px;height:30px;display:block;margin:auto}
+.facts{font-size:15px}
+.facts h3{font-size:19px;margin:0 0 6px;color:#fff}
+.facts ul{margin:0 0 18px;padding-left:1.1em}
+.facts li{margin:4px 0}
+.facts a{color:#fff}
+.fine{font-size:13px;opacity:.85;margin-top:22px;border-top:1px solid rgba(255,255,255,.35);padding-top:14px}
+@media(max-width:900px){.hero,.split,.game,.decl,.notes,.dayg,.tgrid,.scrolly{grid-template-columns:minmax(0,1fr)}.sticky{top:58px;height:44vh;z-index:2;padding:14px 16px}.sticky .n{font-size:38px}#viz{margin:8px 0}.step{min-height:70vh}.stage{position:relative;top:0}.paper{transform:none}}
+@media(max-width:600px){.bar{grid-template-columns:6.4em minmax(0,1fr) 3.4em;font-size:13px}.ftable{font-size:12.5px}.ftable .nt{display:none}.pile{height:285px}.slip{height:128px}.tally .n{font-size:44px}.paper{padding-left:56px;background-image:linear-gradient(90deg,transparent 40px,#f2a7a7 40px,#f2a7a7 42px,transparent 42px),repeating-linear-gradient(#fffdf6 0 35px,#cfdcef 35px 36px)}.paper li{font-size:16px}.tl button{grid-template-columns:5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="章節"><div class="in" id="nav">
+<a class="brand" href="#top">一票之差</a>
+<a href="#scale">1,958 萬人</a>
+<a href="#mine">我有幾張票</a>
+<a href="#street">他們管什麼</a>
+<a href="#ask">我的提問</a>
+<a href="#day">投票日</a>
+<a href="#turnout">誰沒來投</a>
+<a href="#count">這票算不算</a>
+<a href="#ai">AI 聲明</a>
+</div><div id="bar"></div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<span class="kick">2026 九合一地方選舉 · 11 月 28 日投票</span>
+<h1 class="big"><b>248</b> : 247</h1>
+<h2 style="font-size:clamp(24px,3vw,34px);margin-bottom:16px">一票之差，決定一個里的四年</h2>
+<p class="lede">2022 年，苗栗縣後龍鎮復興里的里長選舉，第一名 248 票、第二名 247 票。落選的一方聲請驗票，指出對手有 5 張選票沾到紅色印跡，主張那是指印、應屬無效。法院勘驗後認定那些印跡不是清楚的指模，選票仍能辨識圈選對象，依「推定有效」原則駁回。</p>
+<p>四年後，全台約 1,958 萬人又要走進投票所。這一頁跟著一張票走：它背後有多少人、你會拿到幾張、選出的人管什麼、投票日怎麼走，最後回到那張爭議票。</p>
+<button class="pill" id="heroStamp" type="button"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 9v22M20 19l7 4" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>蓋下你的那一票</button>
+</div>
+<div class="ballotfig"><svg id="heroBallot" viewBox="0 0 500 350" role="img" aria-label="示意里長選舉票，兩位候選人，分別得到 248 票與 247 票"></svg></div>
+</div>
+<div class="wrap bridge"><a href="#scale">第一章：一張票的背後，站著多少人？ <span>↓</span></a></div>
+</header>
+
+<section class="band" id="scale" style="padding-top:0"><div class="wrap">
+<span class="kick">第一章 · 1,958 萬人</span>
+<h2 style="margin-bottom:28px">一張票的背後，站著多少人？</h2>
+<div class="scrolly">
+<div class="sticky" id="sticky" aria-live="polite">
+<div class="n" id="sn">19,579,655</div><div class="u" id="su">人有選舉權</div>
+<div id="viz"><div id="vb" aria-hidden="true"></div></div>
+<div class="legend" id="lg"></div>
+</div>
+<div id="steps">
+<div class="step"><span class="k">1,957 萬 9,655 人</span><p>這是中選會在投票前公布的選舉人初步統計，以 11 月 24 日前公告的人數為準。左邊每一個點代表 10 萬人。其中約 60 萬人，是第一次投地方選舉的首投族。</p></div>
+<div class="step"><span class="k">19,695 人，搶 11,051 席</span><p>九月初登記截止，從直轄市長到村里長共 19,695 人登記參選，比四年前少 130 人。平均每 1.8 人搶一席，大約四成的人會落選。</p></div>
+<div class="step"><span class="k">8,906 種選票</span><p>每個選區印一種選票，全台共 8,906 種。中選會主委形容，就公職數量、選舉種類與選務複雜度而言，堪稱地表上規模最大、最複雜的民主選舉。</p></div>
+<div class="step"><span class="k">18,248 個投開票所</span><p>連同同日舉行的全國性公投第 22 案，選務人員共 31 萬 4,267 人，平均每所約 15.5 人，另有至少 2 名監察員。</p></div>
+<div class="step"><span class="k">然後，是你的 1 票</span><p>這些數字最後都落在同一件事上：你在圈票處裡，拿起選委會的圈選章，蓋下去。</p></div>
+</div>
+</div>
+<p class="src">資料：中選會〈115 年地方公職人員選舉及全國性公民投票選務工作籌辦情形報告〉、中選會 2026/8/20 選舉公告記者會（中央社、公視報導）。圖中點數經四捨五入。</p>
+<div class="bridge"><a href="#mine">第二章：那麼，你手上會有幾張？ <span>↓</span></a></div>
+</div></section>
+
+<section class="band gray" id="mine"><div class="wrap">
+<span class="kick">第二章 · 我有幾張票</span>
+<h2 style="margin-bottom:12px">同一天投票，你會拿到幾張票？</h2>
+<p class="lede" style="margin-bottom:28px">選票張數取決於年齡與戶籍地。選兩個條件，看看你會領到哪幾張。</p>
+<div class="split">
+<div class="col">
+<div class="panel">
+<p class="q">你在投票日的年齡？</p>
+<div class="seg" id="ageSeg">
+<button type="button" data-v="u18" aria-pressed="false">未滿 18 歲</button>
+<button type="button" data-v="18" aria-pressed="false">18–19 歲</button>
+<button type="button" data-v="20" aria-pressed="true">20 歲以上</button>
+</div>
+<p class="q">戶籍在哪一種地方？</p>
+<div class="seg" id="placeSeg">
+<button type="button" data-v="metro" aria-pressed="true">六都的一般區（如台北市大安區）</button>
+<button type="button" data-v="mtn" aria-pressed="false">六都的山地原住民區（如新北市烏來區）</button>
+<button type="button" data-v="county" aria-pressed="false">縣的鄉、鎮或縣轄市（如苗栗縣後龍鎮）</button>
+<button type="button" data-v="city" aria-pressed="false">新竹市或嘉義市</button>
+</div>
+<p style="font-size:14px;color:var(--mute);margin:0">地方選舉須年滿 20 歲（2006/11/28 以前出生），並在選區繼續居住 4 個月以上；全國性公投則是年滿 18 歲。具原住民身分者，議員票改投原住民選舉區，張數不變。若選區無人登記，該張票就不會發。</p>
+</div>
+<p class="src" style="margin-top:auto;padding-top:14px">選票顏色為示意。資料：中選會選舉公告、數位時代〈2026 九合一選舉怎麼投〉、經理人〈九合一選舉幾張票〉。</p>
+</div>
+<div class="stackfig" aria-live="polite">
+<div class="pile" id="pile"></div>
+<p class="msg" id="pmsg"></p>
+<div class="tally"><div><div class="n" id="cnt">4</div><div style="font-size:15px;font-weight:700">張票</div></div><ul class="list" id="slipList"></ul></div>
+</div>
+</div>
+<div class="bridge"><a href="#street">第三章：這些票選出的人，到底管什麼？ <span>↓</span></a></div>
+</div></section>
+
+<section class="band" id="street"><div class="wrap">
+<span class="kick">第三章 · 他們管什麼</span>
+<h2 style="margin-bottom:12px">這些票選出來的人，管你生活的哪些事？</h2>
+<p class="lede" style="margin-bottom:24px">地方選舉選出來的人，管的是你每天會碰到的東西。點街景上的紅點，鏡頭會走過去。</p>
+<div class="split" style="grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
+<div class="street"><svg id="scene" viewBox="0 0 800 480" role="group" aria-label="一條台灣街道的插畫，上面有可點選的地點"><g id="world"></g></svg></div>
+<div class="info" id="info" aria-live="polite"></div>
+</div>
+<p class="src">議題整理：遠見〈2026 台灣選舉選什麼〉、世界日報〈專家之眼〉、聯合報〈九合一選舉會愈選愈藍？〉。本頁不評論任何候選人或政黨的政見。</p>
+<div class="bridge"><a href="#ask">第四章：知道他們管什麼，就能想好要問什麼 <span>↓</span></a></div>
+</div></section>
+
+<section class="band gray" id="ask"><div class="wrap">
+<span class="kick">第四章 · 我的提問</span>
+<h2 style="margin-bottom:12px">投票前，先想好要問候選人什麼</h2>
+<p class="lede" style="margin-bottom:20px">選一個議題，把你真正想問的題目加進筆記，也可以自己寫。讀選舉公報時，找到答案就打勾。它不告訴你投給誰，只幫你把問題問清楚。</p>
+<div class="notes">
+<div>
+<div class="chips" id="issues" role="tablist"></div>
+<div class="qcards" id="qcards"></div>
+<form class="own" id="ownForm"><label for="ownQ" style="position:absolute;left:-9999px">自己的問題</label><input id="ownQ" type="text" maxlength="60" placeholder="寫下你自己的問題"><button type="submit">加入</button></form>
+</div>
+<div>
+<div class="paper" id="paper"></div>
+<div class="ptools"><button type="button" id="copy">複製筆記</button><button type="button" id="clear">清空</button><span id="copied" style="font-size:14px;color:var(--mute)"></span></div>
+</div>
+</div>
+<div class="bridge"><a href="#day">第五章：帶著筆記，11 月 28 日出門 <span>↓</span></a></div>
+</div></section>
+
+<section class="band" id="day"><div class="wrap">
+<span class="kick">第五章 · 投票日</span>
+<h2 style="margin-bottom:12px">11 月 28 日，跟著你的票走一遍</h2>
+<p class="lede" style="margin-bottom:28px">從收到通知單到公告當選，一共八個步驟。按「下一步」或點右邊的時間表。</p>
+<div class="dayg">
+<div class="stage">
+<svg id="stage" viewBox="0 0 520 330" role="img" aria-label="投票日流程插畫"></svg>
+<div class="cap" aria-live="polite"><div class="tm" id="cTm"></div><h3 id="cH"></h3><p id="cP"></p>
+<div class="ctl"><button type="button" id="prev">上一步</button><button type="button" class="go" id="next">下一步</button><button type="button" id="act" hidden></button><div class="dots5" id="sdots"></div></div></div>
+</div>
+<div class="tl" id="tl">
+<h4>投票前</h4>
+<button type="button" data-s="0"><b>11/25 前</b><span>公報與通知單送到家</span></button>
+<h4>投票日 · 11 月 28 日（六）</h4>
+<button type="button" data-s="1"><b>08:00</b><span>投票所開門</span></button>
+<div class="grp">08:00 至 16:00 之間，你會經過四個步驟</div>
+<button type="button" class="sub" data-s="2"><b>1</b><span>核對身分</span></button>
+<button type="button" class="sub" data-s="3"><b>2</b><span>領取選票</span></button>
+<button type="button" class="sub" data-s="4"><b>3</b><span>在圈票處圈選</span></button>
+<button type="button" class="sub" data-s="5"><b>4</b><span>投入票匭</span></button>
+<button type="button" data-s="6"><b>16:00</b><span>投票截止，原地開票</span></button>
+<h4>投票後</h4>
+<button type="button" data-s="7"><b>12/4</b><span>公告當選人名單</span></button>
+</div>
+</div>
+<div class="rules">
+<div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#d01f2a" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="15" y="15" width="10" height="10" fill="#141414"/></svg><div><b>30 公尺內不拉票</b><span>投票所四周 30 公尺內喧嚷、干擾或勸誘他人投票或不投票，會被制止，持續違反可移送偵辦。</span></div></div>
+<div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="18" fill="#fbfaf7" stroke="#141414" stroke-width="2"/><path d="M6 6l28 28" stroke="#d01f2a" stroke-width="3"/></svg><div><b>不亮票</b><span>圈好的選票不能給別人看，亮票是違法的。</span></div></div>
+<div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="13" width="26" height="18" rx="3" fill="none" stroke="#141414" stroke-width="2"/><circle cx="20" cy="22" r="5" fill="none" stroke="#141414" stroke-width="2"/><path d="M6 6l28 28" stroke="#d01f2a" stroke-width="3"/></svg><div><b>圈票處不拍照</b><span>圈票處內不能拍照或攝影，手機請收好。</span></div></div>
+<div class="rule"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="12" width="20" height="16" fill="#fbfaf7" stroke="#141414" stroke-width="2"/><path d="M30 20h8M34 16l4 4-4 4" stroke="#141414" stroke-width="2" fill="none"/><path d="M6 6l28 28" stroke="#d01f2a" stroke-width="3"/></svg><div><b>不帶走選票</b><span>領到的選票要在投票所內投入票匭，不可攜出場外。</span></div></div>
+</div>
+<p class="src">資料：中選會選務時程、宜蘭縣選委會會議報告（引述中選會函釋）、數位時代〈2026 九合一選舉怎麼投〉、天下雜誌選務時程表。</p>
+<div class="bridge"><a href="#turnout">第六章：但不是每一張票，都會被投出來 <span>↓</span></a></div>
+</div></section>
+
+<section class="band gray" id="turnout"><div class="wrap">
+<span class="kick">第六章 · 誰沒來投</span>
+<h2 style="margin-bottom:12px">不是每一張票，都會被投出來</h2>
+<p class="lede" style="margin-bottom:28px">地方選舉的投票率，一向比總統大選低。2022 年直轄市長選舉只有 59.86%，每五位有選舉權的人裡，約有兩位沒有出現。拖動右邊的滑桿，虛線會在左邊的圖上標出你設定的投票率。</p>
+<div class="tgrid">
+<div>
+<div class="mk"><b style="font-family:'Noto Serif TC',serif;font-size:19px">歷屆投票率（%）</b><span><span style="border-left:2px dashed #141414;padding-left:6px">你設定的 <b id="mkv">60%</b></span></span></div>
+<div class="bars" id="bars"></div>
+<div class="note"><p>年輕人並非不投票，而是看那一場選舉。中選會委託的研究指出，2018 年九合一選舉中，40 歲以下選民投票率不到六成；到了 2020 年總統大選，20–24 歲投票率升到 72.7%，剛滿 20 歲的選民更達 76%。</p></div>
+<p class="src">紅色為地方選舉。資料：中選會（中央社、遠見、台灣英文新聞引述）。</p>
+</div>
+<div class="tpanel">
+<h3 style="margin-bottom:2px">如果今年投票率是 <span id="pv" style="color:var(--red)">60%</span></h3>
+<label for="rate" style="font-size:14px;color:var(--mute)">拖動滑桿調整</label>
+<input type="range" id="rate" min="40" max="80" step="1" value="60">
+<div class="people" id="people" aria-hidden="true"></div>
+<div class="readout">
+<div><b id="voted">11,747,793</b><span>人會去投票</span></div>
+<div><b id="absent">7,831,862</b><span>人不會出現</span></div>
+</div>
+<div class="note" style="margin-top:18px"><p id="delta"></p></div><p style="font-size:14px;color:var(--mute);margin:auto 0 0;padding-top:14px">以 1,957 萬 9,655 名選舉人計算，每個人形代表一成選舉人。</p>
+</div>
+</div>
+<div class="bridge"><a href="#count">第七章：投出來的票，又是怎麼被算的？ <span>↓</span></a></div>
+</div></section>
+
+<section class="band" id="count"><div class="wrap">
+<span class="kick">第七章 · 這票算不算</span>
+<h2 style="margin-bottom:12px">回到 248 : 247，換你判斷這張票算不算</h2>
+<p class="lede" style="margin-bottom:24px">開票時，每張票都要被唱出、被認定。選罷法第 64 條列出 9 種無效票，其他一律「推定有效」，因為選票是人民意志的具體展現。下面 10 張虛構的里長選票，請你判斷。</p>
+<div class="game">
+<div class="desk"><svg id="gBallot" viewBox="0 0 330 230" role="img" aria-label="待判斷的選票"></svg></div>
+<div>
+<div class="prog" id="prog"></div>
+<div style="font-size:14px;color:var(--mute)" id="gIdx">第 1 張，共 10 張</div>
+<div class="verdict"><button type="button" id="bValid">有效</button><button type="button" id="bInvalid">無效</button></div>
+<div class="fb" id="fb" aria-live="polite"><p style="margin-top:16px;color:var(--mute)">看清楚圈印的位置、數量，還有選票上有沒有多出來的東西。</p></div>
+</div>
+</div>
+<p class="src">判定依據：《公職人員選舉罷免法》第 64 條、中選會〈公職人員選舉選舉票有效與無效之認定圖例〉、監察院調查報告引述之中選會函復、苗栗地方法院 2023 年判決（中央社報導）。候選人與選票皆為虛構。</p>
+</div></section>
+
+<section class="band gray"><div class="wrap">
+<span class="kick">製作說明</span>
+<h2 style="margin-bottom:8px">這一頁怎麼說故事</h2>
+<p class="lede">全頁跟著一張票走：從一個里的 248 比 247 出發，放大到全國 1,958 萬人，再收回讀者手上，最後回到開頭那張爭議票。每一章結尾都用一個問題，把讀者帶進下一章。</p>
+<div class="tech">
+<div><b>捲動敘事（scrollytelling）</b><span>第一章的紅色圖板固定在畫面上，點陣隨捲動重組：人、席次、選票、投票所，最後收成一張票。</span></div>
+<div><b>個人化分支</b><span>第二章依年齡與戶籍發牌，還不能領的票會以虛線表示。</span></div>
+<div><b>可探索圖像</b><span>第三章的街景是導覽地圖，鏡頭跟著讀者的選擇移動。</span></div>
+<div><b>使用者生成內容</b><span>第四章讓讀者挑題目、自己寫問題，組成可帶走的筆記。</span></div>
+<div><b>逐步模擬</b><span>第五章把投票日拆成八個可操作的場景，包括親手蓋章與投入票匭。</span></div>
+<div><b>資料互動與遊戲化</b><span>第六章用滑桿比較投票率；第七章讓讀者扮演開票人員，呼應開頭的爭議票。</span></div>
+</div>
+</div></section>
+
+<footer id="ai"><div class="band"><div class="wrap">
+<span class="kick" style="color:#fff;opacity:.85">AI 使用聲明</span>
+<h2>這一頁有 AI 參與，下面是它的選票</h2>
+<p style="max-width:44em">中選會在今年 8 月成立「深偽影音防制專案小組」，因為 AI 已經進入選舉。我們也應該說清楚，這一頁哪些部分是 AI 做的、哪些是人負責的。</p>
+<div class="decl">
+<div class="form">
+<h3>AI 參與程度申報票 <small>依各工作項目圈選</small></h3>
+<div style="overflow-x:auto"><table class="ftable" id="ftable"><thead><tr><th>工作項目</th><th>主要由 AI</th><th>AI 與作者協作</th><th>作者</th><th class="nt">說明</th></tr></thead><tbody></tbody></table></div>
+<p style="font-size:12.5px;color:#55524c;margin:10px 0 0">AI 工具：Claude（Anthropic，Claude Opus 5.5），2026 年 11 月 26–27 日使用。</p>
+</div>
+<div class="facts">
+<h3>AI 做了什麼</h3>
+<ul>
+<li>以網路搜尋蒐集中選會公告、新聞報導與法規資料，並彙整成文字初稿。</li>
+<li>撰寫全部 HTML、CSS 與 JavaScript，包含互動、插畫、圖表與蓋章音效，並依作者回饋修改版面與動畫。</li>
+</ul>
+<h3>AI 沒有做什麼</h3>
+<ul>
+<li>沒有生成任何真實人物的影像、聲音或言論。</li>
+<li>沒有提及、評價或推薦任何候選人與政黨；練習選票與候選人皆為虛構。</li>
+</ul>
+<h3>作者負責什麼</h3>
+<ul>
+<li>設定作業需求、選定切入角度，提出版面與互動的修改方向。</li>
+<li>逐項對照下方來源查核數字、修訂文字、確認立場中立，並對最終內容負責。</li>
+</ul>
+<h3>主要資料來源</h3>
+<ul style="font-size:14px">
+<li><a href="https://www.ey.gov.tw/File/353306FCE9CBA968?A=C">中選會：選務工作籌辦情形報告</a></li>
+<li><a href="https://cna.com.tw/news/aipl/202608200078.aspx">中央社：中選會公告九合一大選</a></li>
+<li><a href="https://cna.com.tw/news/aipl/202609070085.aspx">中央社：1 萬 9695 人完成登記</a></li>
+<li><a href="https://www.cna.com.tw/news/asoc/202303160368.aspx">中央社：差 1 票落選里長提告</a></li>
+<li><a href="https://www.cna.com.tw/news/aipl/202211275002.aspx">中央社：2022 九合一圖表</a></li>
+<li><a href="https://www.gvm.com.tw/article/129419">遠見：2026 選舉選什麼</a></li>
+</ul>
+</div>
+</div>
+<p class="fine">數字以 2026 年 11 月 26 日可取得的資料為準，選舉人數為中選會初步統計，最終以中選會公告為準。AI 產生的內容可能有錯，若發現錯誤歡迎指正。本頁為「網頁設計與敘事」課程作業，製作：鍾德蓉。</p>
+</div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const RED='#d01f2a';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- sound ---------- */
+let ac=null;
+const actx=()=>ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+function thunk(){try{actx();const t=ac.currentTime;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(48,t+.12);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.18);const b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g2=ac.createGain();f.type='lowpass';f.frequency.value=1800;g2.gain.value=.5;s.buffer=b;s.connect(f).connect(g2).connect(ac.destination);s.start(t)}catch(e){}}
+function chime(ok){try{actx();const t=ac.currentTime;(ok?[660,880]:[330,247]).forEach((fq,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=fq;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.18,t+i*.09+.01);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.25);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
+function swish(){try{actx();const t=ac.currentTime;const b=ac.createBuffer(1,ac.sampleRate*.18,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length)*.5;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.setValueAtTime(800,t);f.frequency.linearRampToValueAtTime(2600,t+.18);g.gain.value=.35;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start(t)}catch(e){}}
+/* ---------- shared drawing ---------- */
+const stamp=(x,y,r=17,cls='')=>`<g class="${cls}" style="transform-box:fill-box;transform-origin:center" opacity=".92"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${RED}" stroke-width="${r*.2}"/><path d="M${x} ${y-r*.62}v${r*1.24}M${x} ${y-r*.05}l${r*.42} ${r*.25}" stroke="${RED}" stroke-width="${r*.2}" fill="none" stroke-linecap="round"/></g>`;
+const person=(cx,cy,s)=>`<circle cx="${cx}" cy="${cy-s*.28}" r="${s*.2}" fill="#c9c5bc"/><path d="M${cx-s*.36} ${cy+s*.32}q${s*.36} -${s*.5} ${s*.72} 0z" fill="#c9c5bc"/>`;
+/* ---------- hero ---------- */
+const hb=$('#heroBallot');
+function drawHero(st){const cw=200,x0=50,top=58;let s=`<rect x="8" y="8" width="484" height="334" rx="4" fill="#fbfaf7" stroke="#cfcac0"/><text x="250" y="42" text-anchor="middle" font-size="22" font-weight="900" font-family="Noto Serif TC,serif" fill="#1a1a1a">里長選舉票（示意）</text>`;
+ [['1','248 票'],['2','247 票']].forEach((c,i)=>{const x=x0+i*cw;s+=`<rect x="${x}" y="${top}" width="${cw}" height="262" fill="none" stroke="#1a1a1a" stroke-width="2"/><line x1="${x}" y1="${top+34}" x2="${x+cw}" y2="${top+34}" stroke="#1a1a1a"/><line x1="${x}" y1="${top+150}" x2="${x+cw}" y2="${top+150}" stroke="#1a1a1a"/><line x1="${x}" y1="${top+186}" x2="${x+cw}" y2="${top+186}" stroke="#1a1a1a"/><text x="${x+cw/2}" y="${top+24}" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1a">${c[0]}</text>${person(x+cw/2,top+94,92)}<text x="${x+cw/2}" y="${top+175}" text-anchor="middle" font-size="18" font-weight="900" fill="${i?'#1a1a1a':RED}" font-family="Noto Serif TC,serif">${c[1]}</text>`});
+ s+=st?stamp(st[0],st[1],30,'stamp-in'):`<text x="150" y="${top+230}" text-anchor="middle" font-size="14" fill="#8a867e">圈選欄</text><text x="350" y="${top+230}" text-anchor="middle" font-size="14" fill="#8a867e">圈選欄</text>`;
+ hb.innerHTML=s}
+drawHero(null);
+let heroSide=0;
+$('#heroStamp').addEventListener('click',()=>{drawHero([150+heroSide*200+(Math.random()*20-10),282+(Math.random()*10-5)]);heroSide=1-heroSide;thunk()});
+/* ---------- ch1 particles ---------- */
+const viz=$('#viz'),N=200,PT=[];
+$('#vb').innerHTML=`<svg viewBox="0 0 200 128" preserveAspectRatio="none"><rect x="14" y="26" width="172" height="90" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><line x1="100" y1="26" x2="100" y2="116" stroke="#1a1a1a" stroke-width="1.5"/><line x1="14" y1="80" x2="186" y2="80" stroke="#1a1a1a"/><text x="100" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a1a" font-family="Noto Serif TC,serif">你的選票</text><circle cx="57" cy="46" r="9" fill="#c9c5bc"/><circle cx="143" cy="46" r="9" fill="#c9c5bc"/><g class="st">${stamp(143,98,12)}</g></svg>`;
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='pt';d.style.transitionDelay=(i%40)*8+'ms';viz.appendChild(d);PT.push(d)}
+const PAST=['#f4d6d3','#d9e6f5','#f1e3c4','#e6dcf1','#dcefd9','#ffffff','#fde2c8','#d4ecec','#efe0e8'];
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function grid(n,cols,x0,y0,w,h,fill){const rows=Math.ceil(n/cols),cell=Math.min(w/cols,h/rows),ox=x0+(w-cell*cols)/2,oy=y0+(h-cell*rows)/2;return Array.from({length:n},(_,i)=>fill(ox+(i%cols)*cell+cell/2,oy+Math.floor(i/cols)*cell+cell/2,cell,i))}
+const STEPS=[
+ {n:19579655,u:'人有選舉權',lg:'<span><i style="border-radius:50%"></i>每點 = 10 萬人，共 196 點</span>',lay:(W,H)=>grid(196,14,0,0,W,H,(x,y,c)=>({x,y,w:c*.56,h:c*.56,r:'50%',bg:'#fff',o:1}))},
+ {n:19695,u:'人登記參選，搶 11,051 席',lg:'<span><i></i>會當選（55 格）</span><span><i style="border-radius:50%;opacity:.45"></i>會落選（43 人）</span><span>每個 = 200 人</span>',lay:(W,H)=>{const top=H*.56;return [...grid(55,11,0,0,W,top,(x,y,c)=>({x,y,w:c*.74,h:c*.74,r:'3px',bg:'#fff',o:1})),...grid(43,11,0,top+8,W,H-top-8,(x,y,c)=>({x,y,w:c*.5,h:c*.5,r:'50%',bg:'#fff',o:.45}))]}},
+ {n:8906,u:'種不同的選票',lg:'<span><i style="background:#f4d6d3"></i>每張 = 100 種選票，共 89 張</span>',lay:(W,H)=>grid(89,10,0,0,W,H,(x,y,c,i)=>({x,y,w:c*.82,h:c*.58,r:'2px',bg:PAST[i%9],o:1,rot:(rnd()-.5)*16}))},
+ {n:18248,u:'個投開票所',lg:'<span><i style="border-radius:2px 2px 0 0"></i>每格 = 200 個投開票所，共 91 格</span><span>選務人員 31 萬 4,267 人</span>',lay:(W,H)=>grid(91,13,0,0,W,H,(x,y,c)=>({x,y,w:c*.7,h:c*.58,r:'6px 6px 1px 1px',bg:'#fff',o:1}))},
+ {n:1,u:'張票，你的',lg:'<span>1,958 萬人的選舉，最後都由一張張這樣的票組成</span>',lay:(W,H)=>{const w=Math.min(W*.62,280);return [{x:W/2,y:H/2,w,h:w*.64,r:'4px',bg:'#fbfaf7',o:1}]}}
+];
+let curStep=-1,curN=19579655,raf=0;
+function countTo(t){cancelAnimationFrame(raf);const f=curN,st=performance.now();const go=now=>{const k=Math.min(1,(now-st)/800),e=1-(1-k)**3;curN=f+(t-f)*e;$('#sn').textContent=fmt(curN);if(k<1)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)}
+function layoutViz(){if(curStep<0)return;const W=viz.clientWidth,H=viz.clientHeight;if(!W)return;seed=11;const L=STEPS[curStep].lay(W,H);
+ PT.forEach((d,i)=>{const p=L[i]||{x:W/2,y:H/2,w:0,h:0,r:'50%',bg:'#fff',o:0};d.style.width=p.w+'px';d.style.height=p.h+'px';d.style.borderRadius=p.r;d.style.background=p.bg;d.style.opacity=p.o;d.style.transform=`translate(${p.x-p.w/2}px,${p.y-p.h/2}px) rotate(${p.rot||0}deg)`});
+ const vb=$('#vb'),bw=Math.min(W*.62,280),bh=bw*.64;vb.style.cssText=`left:${W/2-bw/2}px;top:${H/2-bh/2}px;width:${bw}px;height:${bh}px`;vb.classList.toggle('on',curStep===4)}
+function setStep(i){if(i===curStep)return;curStep=i;const s=STEPS[i];countTo(s.n);$('#su').textContent=s.u;$('#lg').innerHTML=s.lg;document.querySelectorAll('.step').forEach((el,j)=>el.classList.toggle('on',j===i));layoutViz();if(i===4)setTimeout(thunk,1250)}
+const stepsEl=[...document.querySelectorAll('.step')];
+function pickStep(){const r=$('#sticky').getBoundingClientRect();const mob=matchMedia('(max-width:900px)').matches;const line=mob?(r.bottom+innerHeight)/2:r.top+r.height/2;let best=0,bd=1e9;stepsEl.forEach((el,i)=>{const b=el.getBoundingClientRect();const d=Math.abs(b.top+b.height/2-line);if(d<bd){bd=d;best=i}});setStep(best)}
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;pickStep();progress()})}},{passive:true});
+const vizRO=new ResizeObserver(layoutViz);vizRO.observe(viz);
+setStep(0);
+/* ---------- ch2 ballots ---------- */
+const SL={mayorM:['直轄市長','#f4d6d3'],counM:['直轄市議員','#d9e6f5'],mtnHead:['山地原住民區長','#f1e3c4'],mtnRep:['山地原住民區民代表','#e6dcf1'],mayorC:['縣（市）長','#f4d6d3'],counC:['縣（市）議員','#d9e6f5'],town:['鄉（鎮、市）長','#f1e3c4'],townRep:['鄉（鎮、市）民代表','#e6dcf1'],vil:['村（里）長','#dcefd9'],ref:['全國性公投第 22 案','#ffffff']};
+const SETS={metro:['mayorM','counM','vil'],mtn:['mayorM','counM','mtnHead','mtnRep','vil'],county:['mayorC','counC','town','townRep','vil'],city:['mayorC','counC','vil']};
+let age='20',place='metro';const live=new Map();const pile=$('#pile');
+function renderPile(first){const all=[...SETS[place],'ref'];const ok=k=>k==='ref'?age!=='u18':age==='20';const n=all.length;const got=all.filter(ok).length;
+ live.forEach((el,k)=>{if(!all.includes(k)){live.delete(k);el.style.transitionDelay='0ms';el.style.transform=`translateY(-160px) rotate(${-14+Math.random()*28}deg)`;el.style.opacity=0;setTimeout(()=>el.remove(),650)}});
+ all.forEach((k,i)=>{const lock=!ok(k);let el=live.get(k);const fresh=!el;if(fresh){el=document.createElement('div');el.className='slip';el.style.background=SL[k][1];el.innerHTML=`<span class="t">${SL[k][0]}</span><span class="s"></span>`;el.style.transform=`translateY(420px) rotate(${10-Math.random()*20}deg)`;el.style.opacity=0;pile.appendChild(el);live.set(k,el)}
+  el.classList.toggle('ghost',lock);el.querySelector('.s').textContent=lock?(k==='ref'?'滿 18 歲才能領':'滿 20 歲才能領'):(k==='ref'?'同意 ／ 不同意':'圈選一人');
+  el.style.zIndex=i;el.style.transitionDelay=(first?0:(fresh?120+i*70:i*40))+'ms';const off=i-(n-1)/2;const tgt=`translateY(${i*34}px) rotate(${off*2.2}deg)`;
+  if(fresh&&!first){requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transform=tgt;el.style.opacity=1}))}else{el.style.transform=tgt;el.style.opacity=1}});
+ const c=$('#cnt');c.textContent=got;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+ $('#pmsg').textContent=age==='u18'?'這次還不能領票。虛線的票，等你長大就會發到你手上。':age==='18'?`可以先投公投；另外 ${n-1} 張選舉票，滿 20 歲才會發給你。`:'';
+ $('#slipList').innerHTML=all.map(k=>`<li class="${ok(k)?'':'lock'}"><i style="background:${SL[k][1]}"></i>${SL[k][0]}${ok(k)?'':'（還不能領）'}</li>`).join('')}
+function seg(id,set){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);renderPile(false);swish()})}
+seg('#ageSeg',v=>age=v);seg('#placeSeg',v=>place=v);renderPile(true);
+/* ---------- ch3 street ---------- */
+const SPOTS=[
+ {x:118,y:300,t:'公車站',h:'公車要等多久，誰決定？',who:['直轄市長／縣市長','議員'],b:'公車路線、班距與補貼，多由直轄市或縣市政府的交通局規劃；議員在議會審查預算、質詢官員。人行道與路口設計也屬地方權責，交通安全是近年各地選舉反覆出現的議題。'},
+ {x:300,y:262,t:'托嬰中心',h:'生養孩子，地方能做什麼？',who:['直轄市長／縣市長','議員'],b:'少子化是這次少數跨黨派都高度聚焦的議題。公共托育、生育補助等地方加碼措施，由縣市政府提出、議會通過預算。遠見分析，約 300 萬名 25 至 45 歲、與育兒高度相關的選民，是各陣營積極爭取的族群。'},
+ {x:452,y:212,t:'巷口路燈',h:'路燈壞了，先找誰？',who:['村里長'],b:'村里長是離你最近的公職：路燈、側溝、鄰里環境、社區活動，以及把居民的問題轉給區公所或市府。2022 年復興里那場 248 比 247 的選舉，選的正是這個位置。'},
+ {x:600,y:282,t:'長照據點',h:'爸媽老了，誰來接住？',who:['直轄市長／縣市長','鄉鎮市長'],b:'社區關懷據點、日照中心與長照服務的布建，由地方政府執行中央政策並自行加碼。台灣正走向超高齡社會，長照與少子化一起構成地方財政的長期壓力。'},
+ {x:700,y:150,t:'議會',h:'錢變多了，誰決定怎麼花？',who:['議員','鄉鎮市民代表'],b:'2025 年新版《財政收支劃分法》上路，地方政府從中央多分到約 4,198 億元統籌分配稅款。錢怎麼花，由首長編預算、議會審查。議員與代表是監督這筆錢的人，也是選票上最容易被忽略的那一張。'},
+ {x:220,y:120,t:'社會住宅',h:'房租太貴，地方管得到嗎？',who:['直轄市長／縣市長','議員'],b:'社會住宅的興建與出租、租金補貼的執行、都市更新的推動，都和地方政府有關。住宅是年輕選民最常提出的生活議題之一。'}
+];
+function drawScene(){let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2d6"/><stop offset="1" stop-color="#fff6ef"/></linearGradient><pattern id="win" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="13" height="15" fill="#fff" opacity=".75"/></pattern></defs>
+<rect x="-200" y="-100" width="1200" height="700" fill="url(#sky)"/><circle cx="640" cy="78" r="38" fill="#ffc9a8"/>
+<g fill="#e8d6cc"><rect x="-100" y="150" width="170" height="210"/><rect x="760" y="120" width="140" height="240"/></g>
+<g><rect x="150" y="80" width="150" height="280" fill="#c8b8ae"/><rect x="150" y="80" width="150" height="280" fill="url(#win)"/><rect x="290" y="80" width="10" height="280" fill="#000" opacity=".08"/><rect x="150" y="72" width="150" height="10" fill="#9e8d83"/></g>
+<g><rect x="250" y="220" width="130" height="140" fill="#f2b8a8"/><rect x="250" y="210" width="130" height="14" fill="#d01f2a"/><rect x="268" y="250" width="40" height="40" fill="#fff" opacity=".8"/><rect x="322" y="250" width="40" height="40" fill="#fff" opacity=".8"/><rect x="300" y="300" width="30" height="60" fill="#8a4a3e"/></g>
+<g><rect x="540" y="230" width="130" height="130" fill="#e7cfa4"/><path d="M530 232 L605 196 L680 232z" fill="#b5865a"/><rect x="590" y="300" width="30" height="60" fill="#7a5638"/><rect x="556" y="256" width="28" height="28" fill="#fff" opacity=".8"/><rect x="626" y="256" width="28" height="28" fill="#fff" opacity=".8"/></g>
+<g><rect x="660" y="140" width="110" height="220" fill="#f4efe7" stroke="#bfb6a8"/><path d="M650 142 L715 100 L780 142z" fill="#bfb6a8"/>${[0,1,2,3].map(i=>`<rect x="${672+i*24}" y="170" width="12" height="170" fill="#d9d1c4"/>`).join('')}<rect x="660" y="340" width="110" height="20" fill="#bfb6a8"/></g>
+<rect x="-200" y="360" width="1200" height="240" fill="#5b5753"/><rect x="-200" y="352" width="1200" height="12" fill="#cfc8bd"/>${[-1,0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${20+i*104}" y="414" width="56" height="7" fill="#f5f1ea"/>`).join('')}
+<g><rect x="96" y="290" width="6" height="66" fill="#3a3a3a"/><rect x="80" y="276" width="44" height="22" rx="3" fill="#d01f2a"/><rect x="110" y="320" width="66" height="34" rx="3" fill="#eae4da" stroke="#bfb6a8"/></g>
+<g><rect x="380" y="372" width="160" height="64" rx="14" fill="#ffffff" stroke="#3a3a3a" stroke-width="3"/><rect x="392" y="382" width="120" height="22" rx="4" fill="#bfe0f2"/><circle cx="412" cy="438" r="12" fill="#2b2b2b"/><circle cx="508" cy="438" r="12" fill="#2b2b2b"/><rect x="380" y="410" width="160" height="6" fill="#d01f2a"/></g>
+<g><rect x="448" y="210" width="5" height="146" fill="#3a3a3a"/><path d="M450 212 q20 -6 34 6" stroke="#3a3a3a" stroke-width="5" fill="none"/><ellipse cx="486" cy="222" rx="9" ry="5" fill="#ffe28a"/></g>
+<g fill="#7fa36a"><circle cx="520" cy="320" r="22"/><circle cx="505" cy="332" r="16"/><rect x="516" y="330" width="6" height="26" fill="#6b4f3a"/></g>`;
+ s+=SPOTS.map((p,i)=>`<g class="hot" data-i="${i}" tabindex="0" role="button" aria-label="${p.t}"><circle class="pulse" cx="${p.x}" cy="${p.y}" r="18" fill="#d01f2a"/><circle class="p" cx="${p.x}" cy="${p.y}" r="18"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle">${i+1}</text></g>`).join('');
+ $('#world').innerHTML=s}
+drawScene();
+let spot=-1;
+function showSpot(i,quiet){if(i===spot)return;spot=i;const p=SPOTS[i],k=1.28;const tx=Math.max(800-800*k,Math.min(0,400-p.x*k)),ty=Math.max(480-480*k,Math.min(0,240-p.y*k));$('#world').style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
+ document.querySelectorAll('.hot').forEach(h=>{h.classList.toggle('on',+h.dataset.i===i);h.classList.toggle('dim',+h.dataset.i!==i)});
+ $('#info').innerHTML=`<div class="in"><span class="bignum">${i+1}</span><span class="kick">${p.t}</span><h3 style="font-size:26px">${p.h}</h3><div class="who">${p.who.map((w,j)=>`<span style="animation-delay:${250+j*90}ms">${w}</span>`).join('')}</div><p>${p.b}</p></div><div class="chips">${SPOTS.map((q,j)=>`<button type="button" data-j="${j}" aria-pressed="${j===i}">${j+1} ${q.t}</button>`).join('')}</div>`;
+ if(!quiet)swish()}
+$('#scene').addEventListener('click',e=>{const h=e.target.closest('.hot');if(h)showSpot(+h.dataset.i)});
+$('#scene').addEventListener('keydown',e=>{const h=e.target.closest('.hot');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showSpot(+h.dataset.i)}});
+$('#info').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b)showSpot(+b.dataset.j)});
+showSpot(2,true);
+/* ---------- ch4 notes ---------- */
+const IS=[
+ ['托育與少子化',['政見裡的托育、生育補助，經費從哪裡來？是一次性還是長期？','現有的公共托育名額夠不夠？要新增多少、在哪裡？','雙薪家庭的接送與課後照顧，有沒有具體做法？','有沒有說明這些政策要怎麼評估成效？']],
+ ['住宅',['社會住宅或租金補貼有沒有具體數量與時程？','都市更新推動時，原住戶與租屋者的權益怎麼保障？','對年輕人租屋，有沒有除了補助以外的做法？']],
+ ['交通與行人安全',['我常走的路口、公車路線，有沒有被提到？','改善行人安全的做法是什麼？有沒有可追蹤的目標？','偏遠地區或末班車時段的交通，有沒有規劃？']],
+ ['長照與高齡',['社區關懷據點、日照中心要怎麼布建？','照顧家庭的支持，除了補助還有什麼？','長照人力不足的問題，地方能做什麼？']],
+ ['地方財政',['新版財劃法多出來的經費，打算優先用在哪裡？','有沒有承諾公開預算執行進度？','大型建設的經費與維護成本，有沒有說清楚？']],
+ ['環境與能源',['空氣、垃圾、綠地等地方環境問題，有什麼具體做法？','公投第 22 案與地方選舉不同，我是否也讀過公投公報的正反意見？']],
+ ['治安與防災',['社區治安與防災演練，有沒有與里辦公處合作的規劃？','颱風、地震等災害時的應變資源夠不夠？']],
+ ['里長與基層',['我的里長候選人，打算怎麼處理路燈、側溝這類日常小事？','他們怎麼讓里民知道里辦公處在做什麼？','里民的意見，有什麼固定管道可以反映？']]
+];
+let tab=0,notes=[];
+try{const s=JSON.parse(localStorage.getItem('vote26-notes')||'null');if(Array.isArray(s))notes=s.filter(n=>n&&typeof n.q==='string')}catch(e){}
+if(!notes.length)notes=[{tag:'地方財政',q:IS[4][1][0],done:false},{tag:'里長與基層',q:IS[7][1][0],done:true}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('vote26-notes',JSON.stringify(notes))}catch(e){}}
+function renderTabs(){$('#issues').innerHTML=IS.map((x,i)=>`<button type="button" role="tab" data-i="${i}" aria-pressed="${i===tab}">${x[0]}</button>`).join('');
+ $('#qcards').innerHTML=IS[tab][1].map((q,j)=>{const has=notes.some(n=>n.q===q);return `<div class="qc" style="animation-delay:${j*60}ms"><p>${q}</p><button type="button" data-q="${j}" ${has?'disabled':''}>${has?'已加入':'＋ 加入'}</button></div>`}).join('')}
+function renderPaper(newIdx){const d=new Date(2026,10,28);$('#paper').innerHTML=`<h3>投票前要問的問題</h3><div class="date">11/28（六）前讀完選舉公報</div>${notes.length?`<ol>${notes.map((n,i)=>`<li class="${n.done?'done':''}" style="${i===newIdx?'':'animation:none'}"><span><span class="tag">${esc(n.tag)}</span>${esc(n.q)}</span><button type="button" class="${n.done?'ck':''}" data-ck="${i}" aria-label="標記找到答案">${n.done?'✓ 找到了':'○'}</button><button type="button" data-rm="${i}" aria-label="刪除這題">×</button></li>`).join('')}</ol>`:`<p class="empty">筆記還是空的。從左邊挑題目，或寫下自己的問題。</p>`}`}
+$('#issues').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;renderTabs()});
+$('#qcards').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;notes.push({tag:IS[tab][0],q:IS[tab][1][+b.dataset.q],done:false});save();renderTabs();renderPaper(notes.length-1);swish()});
+$('#paper').addEventListener('click',e=>{const c=e.target.closest('[data-ck]'),r=e.target.closest('[data-rm]');if(c){const n=notes[+c.dataset.ck];n.done=!n.done;if(n.done)thunk()}if(r)notes.splice(+r.dataset.rm,1);if(c||r){save();renderPaper();renderTabs()}});
+$('#ownForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#ownQ').value.trim();if(!v)return;notes.push({tag:'我自己的',q:v,done:false});$('#ownQ').value='';save();renderPaper(notes.length-1);swish()});
+$('#clear').addEventListener('click',()=>{notes=[];save();renderPaper();renderTabs()});
+$('#copy').addEventListener('click',async()=>{const t='投票前要問的問題\n'+notes.map((n,i)=>`${i+1}. [${n.tag}] ${n.q}${n.done?'（已找到答案）':''}`).join('\n');try{await navigator.clipboard.writeText(t);$('#copied').textContent='已複製'}catch(e){$('#copied').textContent='無法自動複製，請手動選取文字'}});
+renderTabs();renderPaper();
+/* ---------- ch5 voting day stage ---------- */
+const clock=(cx,cy,h)=>`<circle cx="${cx}" cy="${cy}" r="26" fill="#fff" stroke="#141414" stroke-width="3"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${cx+Math.sin(a)*21}" y1="${cy-Math.cos(a)*21}" x2="${cx+Math.sin(a)*24}" y2="${cy-Math.cos(a)*24}" stroke="#141414" stroke-width="2"/>`}).join('')}<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-19}" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${cx+Math.sin(h*Math.PI/6)*13}" y2="${cy-Math.cos(h*Math.PI/6)*13}" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
+const ZHENG=(x,y,k,cls)=>{const st=[`M${x} ${y}h22`,`M${x+11} ${y}v24`,`M${x+11} ${y+11}h9`,`M${x+3} ${y+11}v13`,`M${x} ${y+24}h22`];return st.slice(0,k).map((d,i)=>`<path class="${cls}" d="${d}" style="animation-delay:${i*.18}s"/>`).join('')};
+const BALLOTS=['#f4d6d3','#d9e6f5','#dcefd9','#fff'];
+const SCN=[
+ `<rect x="0" y="270" width="520" height="60" fill="#ece5da"/><path d="M60 140 L170 80 L280 140z" fill="#b98a6a"/><rect x="75" y="140" width="190" height="130" fill="#f3e3d1"/><rect x="150" y="190" width="40" height="80" fill="#8a5a42"/><rect x="95" y="165" width="36" height="30" fill="#fff" opacity=".85"/><rect x="210" y="165" width="36" height="30" fill="#fff" opacity=".85"/><rect x="346" y="200" width="8" height="70" fill="#3a3a3a"/><rect x="320" y="168" width="60" height="40" rx="6" fill="${RED}"/><rect x="330" y="182" width="40" height="5" fill="#141414"/><g class="mail"><rect x="330" y="96" width="44" height="30" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M330 96l22 16 22-16" fill="none" stroke="#141414" stroke-width="2"/></g><g class="book"><rect x="400" y="200" width="70" height="66" fill="#fbfaf7" stroke="#141414" stroke-width="2"/><text x="435" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#141414">選舉公報</text><line x1="410" y1="240" x2="460" y2="240" stroke="#bbb"/><line x1="410" y1="250" x2="452" y2="250" stroke="#bbb"/></g><text x="352" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#141414" class="mail">投票通知單</text>`,
+ `<rect x="0" y="270" width="520" height="60" fill="#ece5da"/><rect x="40" y="90" width="440" height="180" fill="#eadccb"/>${[0,1,2,3,4,5].map(i=>i===2||i===3?'':`<rect x="${64+i*68}" y="${120}" width="44" height="36" fill="#fff" opacity=".8"/>`).join('')}<rect x="150" y="64" width="220" height="30" fill="${RED}"/><text x="260" y="85" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Noto Serif TC,serif">第 0123 投開票所</text><rect x="206" y="176" width="108" height="94" fill="#3b3229"/><rect class="doorL" x="208" y="178" width="52" height="92" fill="#a87b58"/><rect class="doorR" x="260" y="178" width="52" height="92" fill="#a87b58"/>${clock(260,138,8)}<g class="walker"><circle cx="110" cy="214" r="9" fill="#141414"/><rect x="102" y="226" width="16" height="30" rx="6" fill="#141414"/><rect x="104" y="254" width="5" height="16" fill="#141414"/><rect x="111" y="254" width="5" height="16" fill="#141414"/></g>`,
+ `<rect x="40" y="200" width="440" height="16" fill="#b98a6a"/><rect x="60" y="216" width="10" height="90" fill="#b98a6a"/><rect x="450" y="216" width="10" height="90" fill="#b98a6a"/><g><path d="M140 196 L250 186 L250 136 L140 146z" fill="#fbfaf7" stroke="#141414" stroke-width="2"/><path d="M250 186 L360 196 L360 146 L250 136z" fill="#fbfaf7" stroke="#141414" stroke-width="2"/>${[0,1,2,3].map(i=>`<line x1="150" y1="${156+i*9}" x2="240" y2="${148+i*9}" stroke="#bbb"/><line x1="260" y1="${148+i*9}" x2="350" y2="${156+i*9}" stroke="#bbb"/>`).join('')}<text x="195" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#141414">選舉人名冊</text><path class="sign" d="M272 176 q8 -12 14 0 t14 -2 t12 2" stroke="#1d3fa6" stroke-width="2.5" fill="none"/></g><g class="idcard"><rect x="380" y="140" width="96" height="60" rx="6" fill="#dbe8f3" stroke="#141414" stroke-width="2"/><circle cx="402" cy="168" r="11" fill="#9fb4c7"/><line x1="420" y1="160" x2="466" y2="160" stroke="#7d8fa1" stroke-width="3"/><line x1="420" y1="172" x2="456" y2="172" stroke="#7d8fa1" stroke-width="3"/><text x="428" y="192" text-anchor="middle" font-size="11" fill="#141414">國民身分證</text></g>`,
+ `<rect x="40" y="220" width="440" height="16" fill="#b98a6a"/><rect x="60" y="236" width="10" height="80" fill="#b98a6a"/><rect x="450" y="236" width="10" height="80" fill="#b98a6a"/>${BALLOTS.map((c,i)=>`<g class="deal" style="animation-delay:${i*.22}s"><rect x="${110+i*80}" y="140" width="72" height="76" rx="2" fill="${c}" stroke="#141414" stroke-width="1.5"/><rect x="${118+i*80}" y="150" width="56" height="8" fill="#141414" opacity=".25"/><rect x="${118+i*80}" y="168" width="25" height="40" fill="none" stroke="#141414" opacity=".4"/><rect x="${149+i*80}" y="168" width="25" height="40" fill="none" stroke="#141414" opacity=".4"/></g>`).join('')}<text x="260" y="118" text-anchor="middle" font-size="14" fill="#5c5a56">選舉票依種類分開領，年滿 18 歲另領公投票</text>`,
+ `<path d="M110 60 L410 60 L440 290 L80 290z" fill="#e3ecf5"/><rect x="150" y="60" width="220" height="230" fill="#f2f6fa" stroke="#8aa0b6" stroke-width="2"/><path d="M110 60 L150 60 L150 290 L80 290z" fill="#d3dfeb" stroke="#8aa0b6" stroke-width="2"/><path d="M370 60 L410 60 L440 290 L370 290z" fill="#d3dfeb" stroke="#8aa0b6" stroke-width="2"/><text x="260" y="88" text-anchor="middle" font-size="16" font-weight="900" fill="#3b4f63" font-family="Noto Serif TC,serif">圈票處</text><rect x="165" y="210" width="190" height="14" fill="#b98a6a"/><g><rect x="185" y="118" width="150" height="92" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/>${[0,1,2].map(i=>`<rect x="${193+i*45}" y="126" width="45" height="76" fill="none" stroke="#141414"/><text x="${215+i*45}" y="140" text-anchor="middle" font-size="11" fill="#141414">${i+1}</text><circle cx="${215+i*45}" cy="158" r="7" fill="#c9c5bc"/><line x1="${193+i*45}" y1="176" x2="${238+i*45}" y2="176" stroke="#141414"/>`).join('')}<g id="dayStamp"></g></g><g><rect x="310" y="226" width="18" height="30" rx="3" fill="#3a3a3a" transform="translate(0 -30)"/><rect x="306" y="222" width="26" height="8" rx="2" fill="${RED}" transform="translate(0 -30)"/></g>`,
+ `<rect x="0" y="290" width="520" height="40" fill="#ece5da"/><rect x="160" y="150" width="200" height="140" fill="#fbfaf7" stroke="#141414" stroke-width="3"/><rect x="215" y="146" width="90" height="8" fill="#141414"/><text x="260" y="230" text-anchor="middle" font-size="24" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">票匭</text><rect x="160" y="250" width="200" height="10" fill="${RED}" opacity=".85"/><clipPath id="slot"><rect x="0" y="0" width="520" height="150"/></clipPath><g clip-path="url(#slot)"><g class="drop"><rect x="236" y="40" width="48" height="66" fill="#d9e6f5" stroke="#141414" stroke-width="1.5"/><line x1="236" y1="73" x2="284" y2="73" stroke="#141414" stroke-dasharray="3 2"/></g></g>`,
+ `<rect x="70" y="70" width="380" height="200" rx="6" fill="#fff" stroke="#141414" stroke-width="3"/><text x="96" y="104" font-size="15" font-weight="700" fill="#141414">計票板</text>${clock(410,108,4)}<text x="96" y="160" font-size="20" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">1 號</text><text x="96" y="228" font-size="20" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">2 號</text><g fill="none" stroke="${RED}" stroke-width="3" stroke-linecap="round">${ZHENG(160,140,5,'tk')}${ZHENG(196,140,5,'tk t2')}${ZHENG(232,140,3,'tk t3')}${ZHENG(160,208,5,'tk')}${ZHENG(196,208,5,'tk t2')}${ZHENG(232,208,2,'tk t3')}</g><text x="260" y="300" text-anchor="middle" font-size="14" fill="#5c5a56">唱一票、寫一筆：「正」字的五筆剛好是五票</text>`,
+ `<rect x="90" y="60" width="340" height="230" rx="6" fill="#c9a77c"/><rect x="100" y="70" width="320" height="210" rx="3" fill="#d9bb93"/><g class="notice"><rect x="160" y="86" width="200" height="180" fill="#fbfaf7" stroke="#141414" stroke-width="1.5"/><text x="260" y="118" text-anchor="middle" font-size="18" font-weight="900" fill="#141414" font-family="Noto Serif TC,serif">當選人名單</text>${[0,1,2,3,4].map(i=>`<line x1="180" y1="${140+i*20}" x2="${330-i*12}" y2="${140+i*20}" stroke="#9b968c" stroke-width="3"/>`).join('')}<g class="seal">${stamp(316,236,18)}</g></g><circle cx="168" cy="92" r="5" fill="${RED}"/><circle cx="352" cy="92" r="5" fill="${RED}"/>`
+];
+const CAP=[
+ ['11/25（三）前','公報與通知單送到家','選舉公報上有每位候選人的號次、學經歷與政見，是比較候選人最完整的一手資料；投票通知單上寫著你的投票所地點。'],
+ ['11/28（六）08:00','投票所開門','依戶籍地到指定的投票所，多半設在學校或活動中心。投票時間到下午 4 點。'],
+ ['步驟 1','核對身分','出示國民身分證，工作人員在選舉人名冊上找到你，你在名冊上蓋章；沒帶印章可以簽名。'],
+ ['步驟 2','領取選票','選舉票依種類分開領取，年滿 18 歲另外領公投票。拿到後先確認張數。'],
+ ['步驟 3','在圈票處圈選','只能用選委會準備的圈選章，每張選舉票只圈一人。點「蓋章」試試看。'],
+ ['步驟 4','投入票匭','把選票摺好，投入對應的票匭。圈好的票不給別人看，也不帶出投票所。'],
+ ['11/28（六）16:00','投票截止，原地開票','投票所原地變成開票所。工作人員一張張唱票，在計票板上用「正」字記票，民眾可以在場觀看。'],
+ ['12/4（五）','公告當選人名單','選委會公告當選人。差距過小的選區，落選人可依法聲請重新計票，正如 248 比 247 的那一里。']
+];
+const stage=$('#stage');
+stage.innerHTML=`<style>
+.sc.on .mail{animation:mailIn 1.1s cubic-bezier(.3,1.2,.4,1) both}@keyframes mailIn{from{transform:translate(-220px,-60px) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.sc.on .book{animation:fadeUp .6s .5s both}@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.doorL,.doorR{transform-box:fill-box;transition:transform 1s .3s cubic-bezier(.65,0,.35,1)}.doorL{transform-origin:left center}.doorR{transform-origin:right center}
+.sc.on .doorL,.sc.on .doorR{transform:scaleX(.12)}
+.sc.on .walker{animation:walk 2s .6s ease-in-out both}@keyframes walk{from{transform:translateX(-90px)}to{transform:translateX(130px)}}
+.sc.on .idcard{animation:fadeUp .6s both}.sign{stroke-dasharray:80;stroke-dashoffset:80}.sc.on .sign{animation:draw 1s .6s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.sc.on .deal{animation:deal .6s cubic-bezier(.2,1.2,.4,1) both}@keyframes deal{from{transform:translate(0,-140px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.sc.on .drop{animation:drop 1.6s .3s cubic-bezier(.6,0,.4,1) both}@keyframes drop{0%{transform:translateY(-60px)}45%{transform:translateY(0)}100%{transform:translateY(130px)}}
+.tk{stroke-dasharray:30;stroke-dashoffset:30}.sc.on .tk{animation:draw .3s ease-out forwards}
+.sc.on .notice{animation:fadeUp .6s both}.sc.on .seal{animation:thunkS .3s .9s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}@keyframes thunkS{from{transform:scale(1.9);opacity:0}to{transform:none;opacity:1}}
+</style>`+SCN.map((s,i)=>`<g class="sc" data-i="${i}">${s}</g>`).join('');
+/* stagger tally strokes: set delays per row */
+stage.querySelectorAll('.sc[data-i="6"] .tk').forEach((p,i)=>{p.style.animationDelay=(i*.16)+'s'});
+let si=-1;
+function goStage(i){si=Math.max(0,Math.min(7,i));stage.querySelectorAll('.sc').forEach(g=>{g.classList.remove('on')});const g=stage.querySelector(`.sc[data-i="${si}"]`);void g.getBoundingClientRect();requestAnimationFrame(()=>g.classList.add('on'));
+ $('#cTm').textContent=CAP[si][0];$('#cH').textContent=CAP[si][1];$('#cP').textContent=CAP[si][2];
+ $('#prev').disabled=si===0;$('#next').disabled=si===7;
+ const act=$('#act');act.hidden=si!==4;act.textContent='在 2 號蓋章';$('#dayStamp').innerHTML='';
+ document.querySelectorAll('#tl button').forEach(b=>b.classList.toggle('on',+b.dataset.s===si));
+ $('#sdots').innerHTML=CAP.map((_,j)=>`<i class="${j<=si?'on':''}"></i>`).join('')}
+$('#prev').addEventListener('click',()=>{goStage(si-1);swish()});
+$('#next').addEventListener('click',()=>{goStage(si+1);swish()});
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b){goStage(+b.dataset.s);swish()}});
+$('#act').addEventListener('click',()=>{$('#dayStamp').innerHTML=stamp(260,190,12,'stamp-in');thunk()});
+goStage(0);
+/* ---------- ch6 turnout ---------- */
+const TO=[['2004 總統',80.28,0],['2020 總統',74.9,0],['2018 縣市長',68.87,1],['2018 直轄市長',66.11,1],['2022 縣市長',64.2,1],['2022 直轄市長',59.86,1]];
+$('#bars').innerHTML=TO.map(r=>`<div class="bar ${r[2]?'local':''}"><span>${r[0]}</span><div class="tr"><div class="fl" style="width:${r[1]}%"></div></div><span class="v">${String(r[1])}</span></div>`).join('');
+const ELEC=19579655,ppl=$('#people');
+const fig='<svg viewBox="0 0 20 40"><path d="M10 0a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM3 14h14l-2 12h-2l-1 14h-4l-1-14h-2z"/></svg>';
+ppl.innerHTML=Array.from({length:10},()=>`<div>${fig}</div>`).join('');
+function rate(){const r=+$('#rate').value;$('#pv').textContent=r+'%';$('#mkv').textContent=r+'%';$('#bars').style.setProperty('--m',r+'%');$('#voted').textContent=fmt(ELEC*r/100);$('#absent').textContent=fmt(ELEC*(100-r)/100);const dd=ELEC*(r-59.86)/100;$('#delta').innerHTML=`和 2022 年直轄市長選舉的 59.86% 相比，${dd>=0?'多':'少'}了約 <b>${fmt(Math.abs(dd)/1e4)} 萬人</b>去投票。`;const on=Math.round(r/10);[...ppl.children].forEach((d,i)=>d.classList.toggle('off',i>=on))}
+$('#rate').addEventListener('input',rate);rate();
+/* ---------- ch7 game ---------- */
+function ballotSVG(o){const n=3,W=330,H=230,pad=12,cw=(W-pad*2)/n,top=40;
+ let s=`<rect x="0" y="0" width="${W}" height="${H}" rx="3" fill="#fbfaf7" stroke="#cfcac0"/><text x="${W/2}" y="26" text-anchor="middle" font-size="15" font-weight="900" font-family="Noto Serif TC,serif" fill="#1a1a1a">○○里里長選舉票（練習用）</text>`;
+ for(let i=0;i<n;i++){const x=pad+i*cw;s+=`<rect x="${x}" y="${top}" width="${cw}" height="${H-top-pad}" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><line x1="${x}" y1="${top+24}" x2="${x+cw}" y2="${top+24}" stroke="#1a1a1a"/><line x1="${x}" y1="${top+92}" x2="${x+cw}" y2="${top+92}" stroke="#1a1a1a"/><line x1="${x}" y1="${top+116}" x2="${x+cw}" y2="${top+116}" stroke="#1a1a1a"/><text x="${x+cw/2}" y="${top+17}" text-anchor="middle" font-size="14" font-weight="700" fill="#1a1a1a">${i+1}</text>${person(x+cw/2,top+60,52)}<text x="${x+cw/2}" y="${top+109}" text-anchor="middle" font-size="13" fill="#1a1a1a">${['候選人甲','候選人乙','候選人丙'][i]}</text>`}
+ s+=(o.extra||'');(o.stamps||[]).forEach(p=>{s+=stamp(p[0],p[1],17)});
+ if(o.torn)s+=`<path d="M${W-58} -1 L${W+1} -1 L${W+1} 46 L${W-12} 36 L${W-20} 40 L${W-26} 24 L${W-38} 20 L${W-44} 8z" fill="#e9e4da"/>`;
+ return s}
+const cw=(330-24)/3,v=i=>[12+i*cw+cw/2,187];
+const fp=(x,y)=>`<g opacity=".8" stroke="${RED}" fill="none" stroke-width="1.1">${[3,5.5,8,10.5,13].map(r=>`<ellipse cx="${x}" cy="${y}" rx="${r*.8}" ry="${r}" stroke-dasharray="${r*1.6} 2"/>`).join('')}</g>`;
+const G=[
+ {o:{stamps:[[v(1)[0]+cw/2,v(1)[1]]]},a:0,r:'圈印正好蓋在 1 號和 2 號兩格的分界線上，看不出要投給誰，屬於「所圈地位不能辨別為何人」，無效。'},
+ {o:{stamps:[[v(1)[0],218]]},a:1,r:'圈印壓到了欄格與選票邊緣的線，但仍完全落在 2 號的範圍內，能辨別投給誰，依「有效推定」原則，有效。'},
+ {o:{stamps:[[v(2)[0],100]]},a:1,r:'蓋在 3 號的照片上，而不是圈選欄。中選會函釋指出，蓋在號次欄、相片欄或姓名欄，只要能辨認投給誰，一律有效。'},
+ {o:{stamps:[[v(0)[0],v(0)[1]],[v(2)[0],v(2)[1]]]},a:0,r:'同時圈了 1 號和 3 號。選舉採單記投票，圈選二人以上，無效。'},
+ {o:{stamps:[[v(1)[0]-14,v(1)[1]-6],[v(1)[0]+14,v(1)[1]+6]]},a:1,r:'在同一位候選人的格子裡蓋了兩次，仍然只投給 2 號，能辨別，有效。'},
+ {o:{stamps:[[v(0)[0],v(0)[1]]],extra:fp(v(2)[0]+10,v(2)[1]-2)},a:0,r:'選票上留下清楚完整的指紋紋路。按指模屬於法定的無效情形，即使圈選本身沒問題，整張票無效。'},
+ {o:{stamps:[[v(1)[0],v(1)[1]]],extra:`<ellipse cx="${v(0)[0]+16}" cy="${v(0)[1]+6}" rx="10" ry="6" fill="${RED}" opacity=".22"/><ellipse cx="${v(0)[0]+8}" cy="${v(0)[1]+12}" rx="5" ry="3" fill="${RED}" opacity=".18"/>`},a:1,r:'這就是 248 比 247 的爭議票。紅色印跡不是清晰完整的指模，看起來是無意沾到的印泥，且能辨識投給 2 號。法院依「推定有效」原則認定有效，當選結果不變。'},
+ {o:{stamps:[[v(0)[0],v(0)[1]]],extra:`<text x="${v(0)[0]+40}" y="${v(0)[1]+20}" font-size="15" fill="#1d3fa6" font-family="LXGW WenKai TC,cursive" transform="rotate(-8 ${v(0)[0]+40} ${v(0)[1]+20})">加油！</text>`},a:0,r:'圈選後在選票上寫了字。記載任何文字或劃寫符號，都會讓整張票無效，再多的心意也一樣。'},
+ {o:{stamps:[[v(2)[0],v(2)[1]]],torn:1},a:0,r:'選票右上角被撕掉一塊。將選票撕破致不完整，無效。領到選票後請小心對待。'},
+ {o:{stamps:[]},a:0,r:'一個圈都沒有，是白票。白票不計入任何候選人，屬於無效票。它可以表達「都不支持」，但不會改變誰當選。'}
+];
+let gi=0,score=0,res=[];
+function gRender(){const g=$('#gBallot');g.innerHTML=ballotSVG(G[gi].o);g.classList.remove('in');void g.getBoundingClientRect();g.classList.add('in');$('#gIdx').textContent=`第 ${gi+1} 張，共 ${G.length} 張`;$('#prog').innerHTML=G.map((_,i)=>`<i class="${i<res.length?(res[i]?'y':'n'):(i===gi?'c':'')}"></i>`).join('');$('#bValid').disabled=$('#bInvalid').disabled=false}
+function answer(a){const it=G[gi],ok=a===it.a;res.push(ok);if(ok)score++;chime(ok);$('#bValid').disabled=$('#bInvalid').disabled=true;const last=gi===G.length-1;
+ $('#fb').innerHTML=`<div class="r ${ok?'ok':''}">${ok?'判斷正確':'再想想'}：${it.a?'有效票':'無效票'}</div><p>${it.r}</p>${last?`<p style="font-weight:700">你判對了 ${score} / ${G.length} 張。${score>=8?'可以去當監察員了。':'每一張爭議票，都可能是某個里的那一票。'}</p><button class="next" type="button" id="gAgain">重新開票</button>`:`<button class="next" type="button" id="gNext">下一張</button>`}`;
+ $('#prog').innerHTML=G.map((_,i)=>`<i class="${i<res.length?(res[i]?'y':'n'):''}"></i>`).join('')}
+$('#bValid').addEventListener('click',()=>answer(1));$('#bInvalid').addEventListener('click',()=>answer(0));
+$('#fb').addEventListener('click',e=>{if(e.target.id==='gNext'){gi++;gRender();$('#fb').innerHTML=''}if(e.target.id==='gAgain'){gi=0;score=0;res=[];gRender();$('#fb').innerHTML='<p style="margin-top:16px;color:var(--mute)">再來一輪。</p>'}});
+gRender();
+/* ---------- AI declaration ---------- */
+const AI=[['選題與切入角度',1,'AI 提出角度，作者選定「一票之差」'],['資料蒐集',1,'AI 網路搜尋，作者對照原始來源'],['文字撰寫',0,'AI 撰寫初稿，作者修訂'],['互動設計與程式',1,'AI 撰寫程式，作者提出 10 項修改方向'],['插畫、圖表、音效',0,'SVG 與 Web Audio 程式繪製、合成'],['事實查核與定稿',2,'作者負責，並對內容負責']];
+$('#ftable tbody').innerHTML=AI.map(r=>`<tr><td>${r[0]}</td>${[0,1,2].map(c=>`<td>${c===r[1]?`<svg viewBox="0 0 40 40" role="img" aria-label="已圈選">${stamp(20,20,14)}</svg>`:''}</td>`).join('')}<td class="nt">${r[2]}</td></tr>`).join('');
+/* ---------- nav ---------- */
+const links=[...document.querySelectorAll('#nav a[href^="#"]')];
+const secs=[...document.querySelectorAll('header[id],section[id],footer[id]')];
+function progress(){const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%';let cur='top';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur&&cur!=='top';if(on&&!a.classList.contains('on')){const nv=$('#nav');nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'})}a.classList.toggle('on',on)})}
+progress();
+}
+</script>
+</body>
+</html>
